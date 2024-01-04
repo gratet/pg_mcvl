@@ -1,0 +1,13 @@
+key	label
+0100	Ministerios
+0110	Organismos y Entes Públ. de las AAPP (Centr.,Auton.y Local); Consejos, Tribunales, Entidades de Seg.Social, Parlamentos.
+0120	Fundaciones y Emp.Públicas de las AAPP (Centr., Auton. y Local); soc. con part.mayoritaria de las AAPP, Banca Pública, Banco de España
+1303	Centros educativos subvencionados
+2200	Administración Local (incluyendo consorcios y mancomunidades)
+2600	Administración Autonómica (incluyendo universidades y consorcios)
+2601	Centros de Salud y de Servicios Sociales
+4100	Parados Servicio Público de Empleo
+5081	Empresas de Trabajo Temporal (sólo trabajadores cedidos)
+5161	Cooperativas de Trabajo Asociado
+5180	S.A. Laborales y S.L. Laborales.
+9999	Otros

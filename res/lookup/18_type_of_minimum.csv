@@ -1,0 +1,10 @@
+key	label	description
+0	NO CONSTA	En general este será el valor del campo cuando el titular de la prestación no tiene derecho a complementos de garantía de mínimos.
+1	MINIMOS SIN CONYUGE	El campo toma este valor cuando se ha reconocido derecho a mínimos pero no se dan las circunstancias específicas de las restantes claves. Obsérvese que el titular en este caso puede tener cónyuge, pero que éste no conviva con él.
+2	MINIMOS CON CONYUGE	El pensionista tiene cónyuge que convive con él y depende económicamente de él.
+3	MINIMOS CONYUGE 93	El pensionista tiene cónyuge que convive con él y depende económicamente de él, según los criterios del año 1993.
+4	MIN. CON CARGAS FAMILIARES	En casos de pensionistas de viudedad que tienen cargas familiares.
+5	MIN. DISCAPACIDAD	En casos de pensionistas de viudedad, y de orfandad menores de 18 años, con una minusvalía igual o superior al 65%. Estos mínimos entraron en vigor en enero de 2007.
+6	MIN.CARGAS Y DISCAPACIDAD	En casos de pensionistas de viudedad en que coinciden cargas familiares y minusvalía igual o superior al 65%.
+7	MIN. CON CONYUGE NO A CARGO	El pensionista tiene cónyuge que convive con él pero no depende económicamente de él.
+8	MIN. UNIPERSONALES	El pensionista consituye una unidad económica unipersonal.

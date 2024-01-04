@@ -1,0 +1,29 @@
+key	label
+N00	España
+N01	Alemania
+N03	Argentina
+N04	Bulgaria
+N05	China; incluye Hong Kong y Macao.
+N06	Colombia
+N07	Cuba
+N08	Dominicana (República)
+N09	Ecuador
+N10	Francia; incluye Mayotte, Guadalupe, Martinica, Reunión, S.Pedro y Miquelón, Wallis y Futuna, Francia Metropolitana, Guayana Francesa, Polinesia Francesa, T.Austr. Francesas, Nueva Caledonia.
+N11	Italia
+N12	Marruecos
+N13	Perú
+N14	Polonia
+N15	Portugal
+N16	Reino Unido; incluye Bermudas, Oc. Indico (T.Brt.), I.Vir.Británicas, I. Caimanes, Malvinas, Georgia S. E I.San., Gibraltar, Montserrat, Pitcairn, Santa Helena, Anguila, Turks Y Caico, I. Del Canal, I.deMan.
+N17	Rumanía
+N18	Ucrania
+N19	Resto UE15; incluye Austria, Bélgica, Dinamarca con Islas Feroe y Groenlandia, Finlandia, Grecia, Irlanda, Luxemburgo, Países Bajos con Antillas Neerlandesas y Aruba, Suecia.
+N20	Resto UE Nuevos Socios; incluye Chipre, Republica Checa, Estonia, Hungría, Letonia, Lituania, Malta, Eslovaquia, Eslovenia.
+N21	Resto de Países Europeos, incluye Albania, Andorra, Azerbaiyán, Armenia, Bosnia-Herzegovina, I. Bouvet, Bielorrusia, Croacia, Georgia, Vaticano, Islandia, Israel, Kazakstán, Kirghizistán, Liechtenstein, Mónaco, Moldavia, Montenegro, Noruega, Rusia, San Marino, Serbia, I. Svalbard, Suiza, Tadjikistán, Turquía, Turquestán, Uzbekistán, T.ant.R.Yug.de Macedonia, otros territorios de la antigua Yugoslavia, Territorios Palestinos.
+N22	Resto de países de Centro y Sudamérica; incluye Antártida, Antigua y Barbuda, Bahamas, Barbados, Belice, Chile, Costa Rica, Dominica, El Salvador, Granada, Guatemala, Guayana, Haití, Honduras, Jamaica, Méjico, Nicaragua, Panamá, Paraguay, Puerto Rico, S.Crist. y Nieves, Santa Lucia, San Vicente y Gran., Surinam, Trinidad y Tobago, Uruguay, Venezuela.
+N23	Resto de Países Africanos; incluye Angola, Argelia, Botswana, Burundi, Camerún, Cabo Verde, R. Centroáfrica, Chad, Comores, Congo, Zaire, Benín, Guinea Ecuatorial, Etiopía, Eritrea, Djibuti, Gabón, Gambia, Ghana, Guinea, Costa De Marfil, Kenia, Lesotho, Liberia, Libia, Madagascar, Malawi, Mali, Mauritania, Mauricio, Mozambique, Namibia, Níger, Nigeria, Guinea Bissau, Ruanda, Sto.Tomás y Príncipe, Senegal, Seychelles, Sierra Leona, Somalia, África del Sur, Zimbabwe, Sahara Occidental, Sudán, Swazilandia, Togo, Túnez, Uganda, Egipto, Tanzania, Burkina Faso, Zambia.
+N24	Resto de países de Asia y Pacífico; incluye Afganistán, Australia, Bahréin, Bangladesh, Bután, I.Salomón, Brunei, Myanmar, Camboya, Sri Lanka, Taiwán, I.Christmas, I.Cocos, I.Cook, Fidji, Kiribati, Uam, I.Heard y Mc Donald, India, Indonesia, Irán, Iraq, Japón, Jordania, Corea (Rep.Dem.), Corea (República), Kuwait, Laos, Libano, Malasia, I. Maldivas, Mongolia, Omán, Nauru, Nepal, Vanuatu, Nueva Zelanda, Niue, I.Norfolk, Micronesia, I.Marshall, Palau, Pakistán, Papúa-Nueva Guinea, Filipinas, Timor Oriental, Qatar, Arabia Saudí, Singapur, Vietnam, Siria, Tailandia, Tokelau, Tonga, Emiratos Árabes U., Tuvalu, Samoa, Yemen.
+N25	Otros países y territorios; Incluye Estados Unidos, Canadá, Samoa Americana, Marianas Del Norte, I. Menores, Vírgenes.
+N26	Bolivia
+N27	Brasil
+N99	No consta; incluye apátridas y país desconocido.

@@ -1,0 +1,33 @@
+key	type	subtype	detail
+J1	Incapacidad (mayores de 65 años)	Incapacidad absoluta >65 años	
+J2	Incapacidad (mayores de 65 años)	Incapacidad total >65 años	
+J3	Incapacidad (mayores de 65 años)	Incapacidad permanente parcial >65 años	
+J4	Incapacidad (mayores de 65 años)	Gran invalidez >65 años	
+J5	Incapacidad (mayores de 65 años)	Inc. complementaria silicosis >65 años	Prest. complementaria de otra pensión
+10	Incapacidad	Incapacidad con resolución provisional	
+11	Incapacidad	Incapacidad absoluta	
+12	Incapacidad	Incapacidad total	
+13	Incapacidad	Incapacidad permanente parcial	
+14	Incapacidad	Gran invalidez	
+15	Incapacidad	Incapacidad complementaria silicosis	Prest. complementaria de otra pensión
+16	Incapacidad	Inc. temporal., inv.provisional, larga enferm.	Extinguida. No tiene consideración de pensión.
+17	Incapacidad	Inc. temporal e inv.provisional (AT y EP)	Extinguida. No tiene consideración de pensión.
+18	Incapacidad	Otros grados de incapacidad	
+19	Incapacidad	Otros grados de incapacidad	Relac. con mutilados civiles, FONAS, PNC, ajenas...
+20	Jubilación	Jubilación con resolución provisional	
+21	Jubilación	Jubilaciones en general	
+22	Jubilación	Jub. anticipadas antiguas de distintos tipos	
+23	Jubilación	Ayudas previas a la jub. ordinaria y anticipada	No se consideran pensiones de la Seguridad Social
+24	Jubilación	Jubilación especial a los 64 años	Conlleva un contrato de sustitución
+25	Jubilación	Jubilación parcial	Conlleva contr. de relevo si < edad jubil.ordinaria
+26	Jubilación	Exceso SOVI total	Exceso de pensión SOVI sobre incapacidad de AT.
+30	Viudedad	Viudedad con resolución provisional	
+31	Viudedad	Viudedad en general	
+32	Viudedad	Viudedad MUNPAL	
+40	Orfandad	Orfandad con resolución provisional	
+41	Orfandad	Orfandad simple	Sobrevive alguno de los padres del beneficiario
+42	Orfandad	Orfandad absoluta	No sobrevive ninguno de los padres del benefic.
+51	A favor de familiares	A favor de familiares	
+52	A favor de familiares	A favor de familiares	
+53	A favor de familiares	A favor de familiares	
+54	A favor de familiares	A favor de familiares	

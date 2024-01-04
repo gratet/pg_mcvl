@@ -1,0 +1,14 @@
+key	label
+A	Nro.de afiliación en el extranjero (se utiliza en comunicaciones dentro de la UE )
+L	Españoles sin DNI
+M	Extranjeros sin NIF/NIE
+T	Tutelado (pensionistas sin DNI, generalmente)
+1	DNI (Documento Nacional de Identidad)
+2	Pasaporte
+3	Tarjeta de residente comunitario
+4	Permiso de residencia y trabajo
+5	Documentos varios (pensionistas extranjeros sin NIF/NIE, fundamentalmente)
+6	NIE (Número de Identificación de Extranjero)
+7	NAF (Número de afiliación a la Seguridad Social)
+8	Número de inscripción de autónomos
+9	CIF (Código ident. fiscal; usado en ausencia de otro identificador, como en el caso de menores de edad)

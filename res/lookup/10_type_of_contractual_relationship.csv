@@ -1,0 +1,21 @@
+key	label
+000	No consta (no tienen peculiaridades en cotización)
+087	Contrato de aprendizaje / formación
+400	Tienen alguna peculiaridad por la que no se consideran alta laboral
+500	Tienen alguna peculiaridad que no impide considerarlas alta laboral
+751	Prestación desempleo (extinción contrato)
+752	Prestación desempleo (suspensión contrato)
+753	Subsidio desempleo >52/55 años o fijos discontinuos (extinción contrato)
+754	Subsidio desempleo >52/55 años o fijos discontinuos (suspensión contrato)
+755	Subsidio desempleo incluyendo agrario (extinción contrato)
+756	Subsidio desempleo (suspensión contrato)
+901	Funcionarios y personal estatutario
+902	Funcionarios interinos
+910	Funcionarios procedentes de MUNPAL (Administración Local)
+930	Socios trabajadores de cooperativas
+932	Personal estatutario temporal org. de Salud
+937	Funcionarios de nuevo ingreso RDL 13/2010
+951	Consejeros administradores SMC/socios laborales
+980	Prorroga de incapacidad transitoria (antiguo)
+986	Programas de formación RD 1493/2011
+999	Otros

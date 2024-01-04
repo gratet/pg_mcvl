@@ -1,0 +1,20 @@
+key	label
+00	No aplicable por ser menor de 16 años
+10	NO SABE LEER NI ESCRIBIR
+11	No sabe leer ni escribir
+20	TITULACIÓN INFERIOR A GRADUADO ESCOLAR
+21	Sin Estudios
+22	Enseñanza Primaria incompleta. Cinco cursos de EGB o equivalente o Certificado de Escolaridad o equivalente
+30	GRADUADO ESCOLAR O EQUIVALENTE
+31	Bachiller Elemental. Graduado Escolar. EGB completa. Primaria completa. ESO. Formación Profesional Básica.
+32	Formación Profesional de Primer Grado. Formación Profesional de Grado Medio. Oficialía Industrial.
+40	BACHILLER, FORMACIÓN PROFESIONAL DE SEGUNDO GRADO O TITULOS EQUIVALENTES O SUPERIORES
+41	Formación Profesional de Segundo Grado. Formación profesional de Grado Superior. Maestría Industrial.
+42	Bachiller Superior. BUP. Bachiller LOGSE.
+43	Otras titulaciones medias (Auxiliar de Clínica, Secretariado, Programador de informática. Auxiliar de vuelo. Diplomados en Artes y Oficios, etc..)
+44	Diplomados en Escuelas Universitarias (Empresariales, Profesorado de EGB, ATS y similares). 
+45	Arquitecto o Ingeniero Técnico.
+46	Licenciado Universitario. Arquitecto o Ingeniero Superior. Grado universitario
+47	Titulados de Estudios Superiores no Universitarios.
+48	Doctorado y Estudios de postgrado o especialización para Licenciados. Máster Universitario
+99	Desconocido
