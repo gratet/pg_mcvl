@@ -1,5 +1,8 @@
 
 CREATE TABLE IF NOT EXISTS cohabitating (
+
+    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted during bulk import
+
     ipf TEXT,
     birth_date_1 DATE, -- from aaaa/mm
     gender_1 TEXT, --1 varón, 2 mujer
@@ -20,8 +23,7 @@ CREATE TABLE IF NOT EXISTS cohabitating (
     birth_date_9 DATE,
     gender_9 TEXT,
     birth_date_10 DATE,
-    gender_10 TEXT,
-    
-    dataset TEXT --Meta MCVL
+    gender_10 TEXT
+
 );
 

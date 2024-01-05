@@ -1,5 +1,6 @@
 --DROP TABLE IF EXISTS person;
 CREATE TABLE IF NOT EXISTS person (
+    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
     ipf TEXT NOT NULL,
     birth_date DATE,
     gender TEXT,
@@ -8,7 +9,7 @@ CREATE TABLE IF NOT EXISTS person (
     first_enrollment_province TEXT,
     habitual_residence TEXT,
     death_date DATE,
+    
     birth_country TEXT NULL,
-    education_level TEXT NULL,
-    dataset TEXT NOT NULL --Meta MCVL
+    education_level TEXT NULL
 );

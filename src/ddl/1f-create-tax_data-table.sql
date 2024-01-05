@@ -1,5 +1,8 @@
 
 CREATE TABLE IF NOT EXISTS tax_data (
+
+    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
+
     ipf TEXT,
     employer_legal_type TEXT,
     paying_entity_id TEXT,
@@ -57,8 +60,7 @@ CREATE TABLE IF NOT EXISTS tax_data (
     disabled_ancestors_33_65_mobility_inc INTEGER,
     disabled_ancestors_over_65 INTEGER,
     disabled_ancestors_over_65_inc INTEGER,
-    ancestors_total INTEGER,
+    ancestors_total INTEGER
     
-    dataset TEXT --Meta MCVL
 );
 

@@ -1,4 +1,7 @@
+--DROP TABLE IF EXISTS enrollment;
 CREATE TABLE IF NOT EXISTS enrollment (
+
+    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
 
     ipf TEXT NOT NULL,
     contribution_regime TEXT,
@@ -23,25 +26,22 @@ CREATE TABLE IF NOT EXISTS enrollment (
     paying_entity_id TEXT,
     main_ccc TEXT,
     main_cc_province TEXT,
-    first_contract_modification_date DATE NULL, --since 2005
-    first_contract_type TEXT NULL, --since 2005
-    first_part_time_coefficient NUMERIC NULL, --since 2005
+    first_contract_modification_date DATE, --since 2005
+    first_contract_type TEXT, --since 2005
+    first_part_time_coefficient NUMERIC, --since 2005
     
-    second_contract_modification_date DATE NULL, --since 2005
-    second_contract_type TEXT NULL, --since 2005
-    second_part_time_coefficient NUMERIC NULL, --since 2005
+    second_contract_modification_date DATE, --since 2005
+    second_contract_type TEXT, --since 2005
+    second_part_time_coefficient NUMERIC, --since 2005
     
-    initial_contribution_group_modification_date DATE NULL, --since 2005
-    initial_contribution_group TEXT NULL, --since 2005
-    cc_activity_cnae1993 TEXT NULL, --until 2009
-    farmers_special_contributing_system TEXT NULL,--2013-2020
-    relationship_with_other_entities TEXT NULL,--2013-2020
+    initial_contribution_group_modification_date DATE, --since 2005
+    initial_contribution_group TEXT, --since 2005
+    cc_activity_cnae1993 TEXT, --until 2009
+    farmers_special_contributing_system TEXT,--2013-2020
+    relationship_with_other_entities TEXT,--2013-2020
     
-    enrollment_register_date DATE NULL,--2013-2020
-    enrollment_leave_date DATE NULL,--2013-2020
-    
-    dataset TEXT NOT NULL, --Meta MCVL
+    enrollment_register_date DATE,--2013-2020
+    enrollment_leave_date DATE --2013-2020
 
-    CONSTRAINT fk_person FOREIGN KEY (ipf, dataset) REFERENCES person(ipf, dataset)
 );
 

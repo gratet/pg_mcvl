@@ -13,7 +13,7 @@ services:
     volumes:
       - postgis_data:/var/lib/postgresql/data
       - .:/project
-      - /home/benizar/MEGA/data:/data
+      - /home/benizar/data:/data
 
   pgadmin:
     image: dpage/pgadmin4

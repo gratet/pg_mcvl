@@ -1,5 +1,8 @@
 
 CREATE TABLE IF NOT EXISTS contribution (
+
+    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
+    
     ipf TEXT NOT NULL,
     ccc TEXT NOT NULL,
     
@@ -35,11 +38,7 @@ CREATE TABLE IF NOT EXISTS contribution (
     dec NUMERIC,
     dec_pro NUMERIC,--2004
     total NUMERIC,
-    total_pro NUMERIC,--2004
-    
-    dataset TEXT NOT NULL, --Meta MCVL
+    total_pro NUMERIC--2004
 
-    PRIMARY KEY (ipf, ccc, year),
-    CONSTRAINT fk_person FOREIGN KEY (ipf, dataset) REFERENCES person(ipf, dataset)
 );
 

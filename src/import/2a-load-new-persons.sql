@@ -20,29 +20,24 @@ CREATE TEMP TABLE IF NOT EXISTS person_staging (
 -- CHANGE FILE PATH!!!!!!
 -- Linking data through docker volume
 COPY person_staging (ipf, birth_date, gender, nationality, birth_province, first_enrollment_province, habitual_residence, death_date, birth_country, education_level)
-FROM '/data/MCVL2020PERSONAL_CDF.TXT' WITH (FORMAT csv, DELIMITER ';');
+FROM '/data/mcvl/MCVL2020PERSONAL_CDF.TXT' WITH (FORMAT csv, DELIMITER ';');
 
 
 -- Insert data into the main table after transformations
-INSERT INTO person (ipf, birth_date, gender, nationality, birth_province, first_enrollment_province, habitual_residence, death_date, birth_country, education_level,dataset)
+INSERT INTO person (dataset, ipf, birth_date, gender, nationality, birth_province, first_enrollment_province, habitual_residence, death_date, birth_country, education_level)
 SELECT
+    2020, -- the year of the dataset being imported
     ipf,
-    CASE 
-        WHEN COALESCE(NULLIF(TRIM(birth_date), ''), '') = '' THEN NULL 
-        ELSE TO_DATE(TRIM(birth_date) || '01', 'YYYYMMDD')
-    END AS birth_date,
-	gender,
+    to_valid_date(birth_date) AS birth_date,
+    gender,
     nationality,
     birth_province,
     first_enrollment_province,
     habitual_residence,
-    CASE 
-        WHEN COALESCE(NULLIF(TRIM(death_date), ''), '') = '' THEN NULL 
-        ELSE TO_DATE(TRIM(death_date) || '01', 'YYYYMMDD')
-    END AS death_date,
+    to_valid_date(death_date) AS death_date,
+    
     birth_country,
-    education_level,
-    'MCVL2020'
+    education_level
 FROM person_staging;
 
 -- Clear the staging table
