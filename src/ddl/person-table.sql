@@ -10,6 +10,6 @@ CREATE TABLE IF NOT EXISTS person (
     habitual_residence TEXT,
     death_date DATE,
     
-    birth_country TEXT NULL,
-    education_level TEXT NULL
+    birth_country TEXT NULL, -- since 2004
+    education_level TEXT NULL --since 2004
 );

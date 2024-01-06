@@ -1,8 +1,24 @@
---ROLLBACK;
-
 BEGIN;
 
--- Create a temporary or staging table
+CREATE SCHEMA IF NOT EXISTS mcvl:year;
+
+CREATE TABLE IF NOT EXISTS mcvl:year.person (
+
+    dataset SMALLINT CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
+    
+    ipf TEXT NOT NULL,
+    birth_date DATE,
+    gender TEXT,
+    nationality TEXT,
+    birth_province TEXT,
+    first_enrollment_province TEXT,
+    habitual_residence TEXT,
+    death_date DATE,
+    
+    birth_country TEXT NULL, -- since 2004
+    education_level TEXT NULL --since 2004
+);
+
 CREATE TEMP TABLE IF NOT EXISTS person_staging (
     ipf TEXT NOT NULL,
     birth_date TEXT,
@@ -16,17 +32,12 @@ CREATE TEMP TABLE IF NOT EXISTS person_staging (
     education_level TEXT
 );
 
--- Import data into the staging table
--- CHANGE FILE PATH!!!!!!
--- Linking data through docker volume
 COPY person_staging (ipf, birth_date, gender, nationality, birth_province, first_enrollment_province, habitual_residence, death_date, birth_country, education_level)
-FROM '/data/mcvl/MCVL2020PERSONAL_CDF.TXT' WITH (FORMAT csv, DELIMITER ';');
+FROM :file_path WITH (FORMAT csv, DELIMITER ';');
 
-
--- Insert data into the main table after transformations
-INSERT INTO person (dataset, ipf, birth_date, gender, nationality, birth_province, first_enrollment_province, habitual_residence, death_date, birth_country, education_level)
+INSERT INTO mcvl:year.person (dataset, ipf, birth_date, gender, nationality, birth_province, first_enrollment_province, habitual_residence, death_date, birth_country, education_level)
 SELECT
-    2020, -- the year of the dataset being imported
+    :year,
     ipf,
     to_valid_date(birth_date) AS birth_date,
     gender,
@@ -35,12 +46,11 @@ SELECT
     first_enrollment_province,
     habitual_residence,
     to_valid_date(death_date) AS death_date,
-    
     birth_country,
     education_level
 FROM person_staging;
 
--- Clear the staging table
 DROP TABLE person_staging;
 
 COMMIT;
+

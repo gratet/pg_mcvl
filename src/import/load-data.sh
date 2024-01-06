@@ -1,0 +1,115 @@
+#!/bin/bash
+
+# Initialize variables
+DATA_PATH="/data/mcvl"
+DATASET=()
+DATATABLE=""
+
+# Function to show usage
+usage() {
+    echo "Usage: $0 --dataset|-ds year1 year2 ... --datatable|-dt [data_type]"
+    echo "Data tables: person, enrollment, contribution_1_12, contribution_13, pension, cohabitating or tax_data"
+    exit 1
+}
+
+# Parse named parameters
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        --dataset|-ds)
+            shift
+            while [[ "$#" -gt 0 ]] && [[ "$1" != --* ]]; do
+                DATASET+=("$1")
+                shift
+            done
+            ;;
+        --datatable|-dt)
+            DATATABLE="$2"
+            shift 2
+            ;;
+        *)
+            usage
+            ;;
+    esac
+done
+
+# Check if required arguments are provided
+if [ ${#DATASET[@]} -eq 0 ] || [ -z "$DATATABLE" ]; then
+    usage
+fi
+
+# Main loop to process files
+for YEAR in "${DATASET[@]}"; do
+    echo "Importing $DATATABLE data for year $YEAR..."
+
+    # Select the appropriate SQL script based on the year and data table
+    SQL_SCRIPT_PATH="/project/src/import/"
+    FILE_PATTERN=""
+
+    if [ "$DATATABLE" == "person" ]; then
+        if [ "$YEAR" -ge 2005 ]; then
+            SQL_SCRIPT_PATH+="load-persons-2005-2022.sql"
+        else
+            SQL_SCRIPT_PATH+="load-persons-2004.sql"
+        fi
+        FILE_PATTERN="*$YEAR*PERSONAL*.*"
+    elif [ "$DATATABLE" == "enrollment" ]; then
+        if [ "$YEAR" -ge 2021 ] && [ "$YEAR" -lt 2024 ]; then
+            SQL_SCRIPT_PATH+="load-enrollments-2013-2022.sql"
+        elif [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2021 ]; then
+            SQL_SCRIPT_PATH+="load-enrollments-2013-2020.sql"
+        elif [ "$YEAR" -ge 2009 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="load-enrollments-2009-2013.sql"
+        elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2009 ]; then
+            SQL_SCRIPT_PATH+="load-enrollments-2005-2008.sql"
+        elif [ "$YEAR" -lt 2005 ]; then
+            SQL_SCRIPT_PATH+="load-enrollments-2004.sql"
+        fi
+        FILE_PATTERN="*$YEAR*AFILIAD*.*"
+    elif [ "$DATATABLE" == "contribution_1_12" ]; then
+        if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
+            SQL_SCRIPT_PATH+="load-contributions_1_12-2013-2022.sql"
+        elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="load-contributions_1_12-2005-2012.sql"
+        elif [ "$YEAR" -lt 2005 ]; then
+            SQL_SCRIPT_PATH+="load-contributions_1_12-2004.sql"
+        fi
+        FILE_PATTERN="*$YEAR*COTIZA[1-9]_CDF.* *$YEAR*COTIZA1[0-2]_CDF.*"
+    elif [ "$DATATABLE" == "contribution_13" ]; then
+        if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
+            SQL_SCRIPT_PATH+="load-contributions_13-2013-2022.sql"
+        elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="load-contributions_13-2009-2012.sql"
+        elif [ "$YEAR" -lt 2005 ]; then
+            SQL_SCRIPT_PATH+="load-contributions_13-2004-2008.sql"
+        fi
+        FILE_PATTERN="*$YEAR*COTIZA13_CDF.*"
+    elif [ "$DATATABLE" == "cohabitating" ]; then
+        SQL_SCRIPT_PATH+="load-cohabitating-2005-2022.sql"
+        FILE_PATTERN="*$YEAR*CONVIVIR*.*"
+    fi
+    
+
+    # Process each file that matches the pattern
+    for FILE in $DATA_PATH/$FILE_PATTERN; do
+        [ -e "$FILE" ] || continue  # Skip if no files are found
+        echo "Processing file: $FILE"
+        
+        START_TIME=$(date +%s)  # Start time
+        
+        # Execute SQL script and check for errors
+        if ! cat $SQL_SCRIPT_PATH | sed "s|:file_path|'$FILE'|g" | sed "s|:year|$YEAR|g" | psql -h localhost -p 5432 -U user -d mcvl; then
+            echo "Error processing file: $FILE"
+            # Handle the error as required (e.g., exit the script or continue with the next file)
+        fi
+        
+        END_TIME=$(date +%s)  # End time
+        ELAPSED_TIME=$((END_TIME - START_TIME))
+        echo "File $FILE processed in $ELAPSED_TIME seconds."
+        
+    done
+
+    echo "Data for year $YEAR imported."
+done
+
+echo "All data imports for $DATATABLE executed. Revise the log for possible errors while importing."
+

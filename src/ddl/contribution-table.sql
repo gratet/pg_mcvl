@@ -1,4 +1,6 @@
 
+--DROP TABLE IF EXISTS contribution;
+
 CREATE TABLE IF NOT EXISTS contribution (
 
     dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
@@ -6,12 +8,12 @@ CREATE TABLE IF NOT EXISTS contribution (
     ipf TEXT NOT NULL,
     ccc TEXT NOT NULL,
     
-    real_date_start_enrollment DATE NULL, --2004-2012
-    enrollment_register_date DATE NULL,--2004-2012
-    real_date_end_enrollment DATE NULL,--2004-2012
-    enrollment_leave_date DATE NULL,--2004-2012
+    real_date_start_enrollment DATE, --2004-2012
+    enrollment_register_date DATE,--2004-2012
+    real_date_end_enrollment DATE,--2004-2012
+    enrollment_leave_date DATE,--2004-2012
     
-    year INTEGER, -- 4-digit number
+    year INTEGER, --2004-2012
 
     jan NUMERIC,
     jan_pro NUMERIC,--2004
@@ -38,7 +40,8 @@ CREATE TABLE IF NOT EXISTS contribution (
     dec NUMERIC,
     dec_pro NUMERIC,--2004
     total NUMERIC,
-    total_pro NUMERIC--2004
-
+    total_pro NUMERIC,--2004
+    
+    contract_type TEXT --2004-2012
 );
 

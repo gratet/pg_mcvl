@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS enrollment (
     
     ccc TEXT,
     cc_address TEXT,
-    cc_activity_cnae2009 TEXT NULL, --since 2009
+    cc_activity_cnae2009 TEXT NULL, --2009-now
+    cc_activity_cnae1993_old TEXT, --until 2009
     cc_employees_number INTEGER,
     cc_first_employee_start_date DATE,
     cc_relationship_type TEXT,
@@ -23,7 +24,7 @@ CREATE TABLE IF NOT EXISTS enrollment (
     
     employer_id_type TEXT,
     employer_legal_type TEXT,
-    paying_entity_id TEXT,
+    paying_entity_id TEXT, --since 2005
     main_ccc TEXT,
     main_cc_province TEXT,
     first_contract_modification_date DATE, --since 2005
@@ -36,12 +37,17 @@ CREATE TABLE IF NOT EXISTS enrollment (
     
     initial_contribution_group_modification_date DATE, --since 2005
     initial_contribution_group TEXT, --since 2005
-    cc_activity_cnae1993 TEXT, --until 2009
+    
+    cc_activity_cnae1993_new TEXT, --2010-now
+
     farmers_special_contributing_system TEXT,--2013-2020
     relationship_with_other_entities TEXT,--2013-2020
     
     enrollment_register_date DATE,--2013-2020
-    enrollment_leave_date DATE --2013-2020
+    enrollment_leave_date DATE, --2013-2020
+    
+    colective_agreement_1 TEXT,
+    colective_agreement_2 TEXT
 
 );
 

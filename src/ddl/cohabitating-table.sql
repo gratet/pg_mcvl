@@ -1,7 +1,7 @@
 
 CREATE TABLE IF NOT EXISTS cohabitating (
 
-    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted during bulk import
+    dataset SMALLINT CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted during bulk import
 
     ipf TEXT,
     birth_date_1 DATE, -- from aaaa/mm
