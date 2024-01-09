@@ -47,45 +47,77 @@ for YEAR in "${DATASET[@]}"; do
 
     if [ "$DATATABLE" == "person" ]; then
         if [ "$YEAR" -ge 2005 ]; then
-            SQL_SCRIPT_PATH+="load-persons-2005-2022.sql"
+            SQL_SCRIPT_PATH+="1-load-persons-2005-2022.sql"
         else
-            SQL_SCRIPT_PATH+="load-persons-2004.sql"
+            SQL_SCRIPT_PATH+="1-load-persons-2004.sql"
         fi
         FILE_PATTERN="*$YEAR*PERSONAL*.*"
     elif [ "$DATATABLE" == "enrollment" ]; then
-        if [ "$YEAR" -ge 2021 ] && [ "$YEAR" -lt 2024 ]; then
-            SQL_SCRIPT_PATH+="load-enrollments-2013-2022.sql"
+        if [ "$YEAR" -ge 2021 ] && [ "$YEAR" -lt 2023 ]; then
+            SQL_SCRIPT_PATH+="2-load-enrollments-2013-2022.sql"
         elif [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2021 ]; then
-            SQL_SCRIPT_PATH+="load-enrollments-2013-2020.sql"
+            SQL_SCRIPT_PATH+="2-load-enrollments-2013-2020.sql"
         elif [ "$YEAR" -ge 2009 ] && [ "$YEAR" -lt 2013 ]; then
-            SQL_SCRIPT_PATH+="load-enrollments-2009-2013.sql"
+            SQL_SCRIPT_PATH+="2-load-enrollments-2009-2013.sql"
         elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2009 ]; then
-            SQL_SCRIPT_PATH+="load-enrollments-2005-2008.sql"
+            SQL_SCRIPT_PATH+="2-load-enrollments-2005-2008.sql"
         elif [ "$YEAR" -lt 2005 ]; then
-            SQL_SCRIPT_PATH+="load-enrollments-2004.sql"
+            SQL_SCRIPT_PATH+="2-load-enrollments-2004.sql"
         fi
         FILE_PATTERN="*$YEAR*AFILIAD*.*"
     elif [ "$DATATABLE" == "contribution_1_12" ]; then
         if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
-            SQL_SCRIPT_PATH+="load-contributions_1_12-2013-2022.sql"
+            SQL_SCRIPT_PATH+="3-load-contributions_1_12-2013-2022.sql"
         elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
-            SQL_SCRIPT_PATH+="load-contributions_1_12-2005-2012.sql"
+            SQL_SCRIPT_PATH+="3-load-contributions_1_12-2005-2012.sql"
         elif [ "$YEAR" -lt 2005 ]; then
-            SQL_SCRIPT_PATH+="load-contributions_1_12-2004.sql"
+            SQL_SCRIPT_PATH+="3-load-contributions_1_12-2004.sql"
         fi
         FILE_PATTERN="*$YEAR*COTIZA[1-9]_CDF.* *$YEAR*COTIZA1[0-2]_CDF.*"
     elif [ "$DATATABLE" == "contribution_13" ]; then
         if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
-            SQL_SCRIPT_PATH+="load-contributions_13-2013-2022.sql"
+            SQL_SCRIPT_PATH+="3-load-contributions_13-2013-2022.sql"
         elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
-            SQL_SCRIPT_PATH+="load-contributions_13-2009-2012.sql"
+            SQL_SCRIPT_PATH+="3-load-contributions_13-2009-2012.sql"
         elif [ "$YEAR" -lt 2005 ]; then
-            SQL_SCRIPT_PATH+="load-contributions_13-2004-2008.sql"
+            SQL_SCRIPT_PATH+="3-load-contributions_13-2004-2008.sql"
         fi
         FILE_PATTERN="*$YEAR*COTIZA13_CDF.*"
+    elif [ "$DATATABLE" == "pension" ]; then
+        if [ "$YEAR" -ge 2021 ] && [ "$YEAR" -lt 2023 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2021-2022.sql"
+        elif [ "$YEAR" -ge 2017 ] && [ "$YEAR" -lt 2021 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2017-2020.sql"
+        elif [ "$YEAR" -eq 2016 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2016.sql"
+        elif [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2016 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2013-2015.sql"
+        elif [ "$YEAR" -ge 2009 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2009-2012.sql"
+        elif [ "$YEAR" -ge 2007 ] && [ "$YEAR" -lt 2009 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2007-2008.sql"
+        elif [ "$YEAR" -eq 2006 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2006.sql"
+        elif [ "$YEAR" -eq 2005 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2005.sql"
+        elif [ "$YEAR" -eq 2004 ]; then
+            SQL_SCRIPT_PATH+="4-load-pensions-2004.sql"
+        fi
+        FILE_PATTERN="*$YEAR*PRESTAC*.*"
     elif [ "$DATATABLE" == "cohabitating" ]; then
-        SQL_SCRIPT_PATH+="load-cohabitating-2005-2022.sql"
+        SQL_SCRIPT_PATH+="5-load-cohabitating-2005-2022.sql"
         FILE_PATTERN="*$YEAR*CONVIVIR*.*"
+    elif [ "$DATATABLE" == "tax_data" ]; then
+        if [ "$YEAR" -ge 2017 ] && [ "$YEAR" -lt 2023 ]; then
+            SQL_SCRIPT_PATH+="6-load-tax_data-2017-2022.sql"
+        elif [ "$YEAR" -eq 2016 ]; then
+            SQL_SCRIPT_PATH+="6-load-tax_data-2016.sql"
+        elif [ "$YEAR" -eq 2015 ]; then
+            SQL_SCRIPT_PATH+="6-load-tax_data-2015.sql"
+        elif [ "$YEAR" -ge 2006 ] && [ "$YEAR" -lt 2015 ]; then
+            SQL_SCRIPT_PATH+="6-load-tax_data-2006-2014.sql"
+        fi
+        FILE_PATTERN="*$YEAR*FISCAL.*"
     fi
     
 
