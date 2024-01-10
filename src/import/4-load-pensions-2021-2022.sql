@@ -19,12 +19,12 @@ CREATE TABLE IF NOT EXISTS mcvl:year.pension (
     start_date 				DATE,
     regulation_base 			NUMERIC,
     regulation_base_percentage 		NUMERIC,
-    contributed_years 			SMALLINT, --2004
+--    contributed_years 			SMALLINT, --2004
     bonus_years 			TEXT,
     contributed_years 			SMALLINT, --2005-2022
     initial_pension 			NUMERIC, --2004
-    monthly_total 			NUMERIC, --2004
-    monthly_minimum_guarantee 		NUMERIC, --2004
+--    monthly_total 			NUMERIC, --2004
+--    monthly_minimum_guarantee 		NUMERIC, --2004
     monthly_effective 			NUMERIC, --2005-2022
     monthly_revaluation 		NUMERIC,
     monthly_minimum_guarantee 		NUMERIC, --2005-2022
@@ -34,8 +34,8 @@ CREATE TABLE IF NOT EXISTS mcvl:year.pension (
     status_leave			TEXT, --2004
     status	 			TEXT, --2005-2022
     status_date 			DATE, --2005-2022
-    province_address 			TEXT, --2004-2005
-    province_management			TEXT, --2006-2022
+--    province	 			TEXT, --2004-2005
+    province				TEXT, --2006-2022
     causing_person_holders		TEXT, --2005-2016
     international_agreement_prorrata	NUMERIC, --2005-2022
     divorce_prorrata			NUMERIC, --2005-2022
@@ -70,7 +70,7 @@ CREATE TEMP TABLE IF NOT EXISTS pension_staging (
     pension_type 			TEXT,
     causing_person_situation 		TEXT, --2005-2022
     disability_degree 			TEXT,
-    disability_date 			DATE,
+    disability_date 			TEXT,
     sovi_regulation 			TEXT, --2005-2022
     type_of_minimum 			TEXT, --2005-2022
     pension_regime 			TEXT,
@@ -91,9 +91,9 @@ CREATE TEMP TABLE IF NOT EXISTS pension_staging (
 --    status_leave_date 			TEXT, --2004
 --    status_leave			TEXT, --2004
     status	 			TEXT, --2005-2022
-    status_date 			DATE, --2005-2022
---    province_address 			TEXT, --2004-2005
-    province_management			TEXT, --2006-2022
+    status_date 			TEXT, --2005-2022
+--    province	 			TEXT, --2004-2005
+    province				TEXT, --2006-2022
 --    causing_person_holders		TEXT, --2005-2016
     international_agreement_prorrata	NUMERIC, --2005-2022
     divorce_prorrata			NUMERIC, --2005-2022
@@ -149,8 +149,8 @@ COPY pension_staging (
 --    status_leave			, --2004
     status	 			, --2005-2022
     status_date 			, --2005-2022
---    province_address 			, --2004-2005
-    province_management			, --2006-2022
+--    province	 			, --2004-2005
+    province				, --2006-2022
 --    causing_person_holders		, --2005-2016
     international_agreement_prorrata	, --2005-2022
     divorce_prorrata			, --2005-2022
@@ -209,9 +209,9 @@ INSERT INTO mcvl:year.pension (
 --    status_leave			, --2004
     status	 			, --2005-2022
     status_date 			, --2005-2022
---    province_address 			, --2004-2005
-    province_management			, --2006-2022
-    causing_person_holders		, --2005-2016
+--    province	 			, --2004-2005
+    province				, --2006-2022
+--    causing_person_holders		, --2005-2016
     international_agreement_prorrata	, --2005-2022
     divorce_prorrata			, --2005-2022
     total_reduction_coefficient		, --2005-2022
@@ -249,7 +249,7 @@ SELECT
     sovi_regulation 						, --2005-2022
     type_of_minimum 						, --2005-2022
     pension_regime 						,
-    start_date 							,
+    to_valid_date(start_date) 							,
     regulation_base/100 AS regulation_base			,
     regulation_base_percentage/100 AS regulation_base_percentage,
 --    contributed_years 						, --2004
@@ -267,8 +267,8 @@ SELECT
 --    status_leave						, --2004
     status			 				, --2005-2022
     to_valid_date(status_date)					, --2005-2022
---    province_address 						, --2004-2005
-    province_management						, --2006-2022
+--    province	 						, --2004-2005
+    province							, --2006-2022
 --    causing_person_holders					, --2005-2016
     international_agreement_prorrata/100 AS international_agreement_prorrata		, --2005-2022
     divorce_prorrata/100 AS divorce_prorrata						, --2005-2022
@@ -284,7 +284,7 @@ SELECT
     limited_pension						, --2009-2022 - 1/0
     max_limit_reduction_coefficient/100 AS max_limit_reduction_coefficient		, --2013-2022
     pension_job_compatibility					, --2013-2022
-    to_valid_dateregular_retirement_date)			, --2013-2022
+    to_valid_date(regular_retirement_date)			, --2013-2022
     regular_contributed_months					, --2013-2022
     contributed_months						, --2013-2022
     contributed_years_percentage/100 AS contributed_years_percentage			, --2013-2022

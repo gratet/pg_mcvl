@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source /project/src/functions/get_elapsed_time.sh
+
 # Initialize variables
 DATA_PATH="/data/mcvl"
 DATASET=()
@@ -117,7 +119,7 @@ for YEAR in "${DATASET[@]}"; do
         elif [ "$YEAR" -ge 2006 ] && [ "$YEAR" -lt 2015 ]; then
             SQL_SCRIPT_PATH+="6-load-tax_data-2006-2014.sql"
         fi
-        FILE_PATTERN="*$YEAR*FISCAL.*"
+        FILE_PATTERN="*$YEAR*FISCAL*.*"
     fi
     
 
@@ -126,7 +128,7 @@ for YEAR in "${DATASET[@]}"; do
         [ -e "$FILE" ] || continue  # Skip if no files are found
         echo "Processing file: $FILE"
         
-        START_TIME=$(date +%s)  # Start time
+        START_TIME=$(date)
         
         # Execute SQL script and check for errors
         if ! cat $SQL_SCRIPT_PATH | sed "s|:file_path|'$FILE'|g" | sed "s|:year|$YEAR|g" | psql -h localhost -p 5432 -U user -d mcvl; then
@@ -134,9 +136,10 @@ for YEAR in "${DATASET[@]}"; do
             # Handle the error as required (e.g., exit the script or continue with the next file)
         fi
         
-        END_TIME=$(date +%s)  # End time
-        ELAPSED_TIME=$((END_TIME - START_TIME))
-        echo "File $FILE processed in $ELAPSED_TIME seconds."
+        END_TIME=$(date)
+
+	ELAPSED_TIME=$(get_elapsed_time "$START_TIME" "$END_TIME")
+        echo "File $FILE processed in $ELAPSED_TIME (hh:mm:ss)."
         
     done
 
