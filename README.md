@@ -1,29 +1,21 @@
-# README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
 
-### What is this repository for? ###
+## Imports
+TODO: Todo en SQL creando una función para la importación??? El único problema es el uso de patrones para detectar los ficheros.
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable person"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable enrollment"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_1_12"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_1_13"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable pension"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable cohabitating"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable tax_data"
 
-### How do I get set up? ###
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
 
-### Contribution guidelines ###
+## Removing duplicates
 
-* Writing tests
-* Code review
-* Other guidelines
+IPF duplicados: Ver "pensionistas de orfandad". ¿Quedarnos solamente con los mayores (p.ej. padres)?
 
-### Who do I talk to? ###
+`SELECT * FROM check_duplicate_person('mcvl2020');`
 
-* Repo owner or admin
-* Other community or team contact

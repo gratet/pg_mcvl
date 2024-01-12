@@ -19,8 +19,8 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     
     ccc TEXT,
     cc_address TEXT,
-    cc_activity_cnae2009 TEXT NULL, --2009-now
-    cc_activity_cnae1993_old TEXT, --until 2009
+    cc_activity_cnae2009 TEXT NULL, --2009-2022
+--    cc_activity_cnae1993 TEXT, --2004-2008
     cc_employees_number INTEGER,
     cc_first_employee_start_date DATE,
     cc_relationship_type TEXT,
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     initial_contribution_group_modification_date DATE, --since 2005
     initial_contribution_group TEXT, --since 2005
     
-    cc_activity_cnae1993_new TEXT, --2010-now
+    cc_activity_cnae1993 TEXT, --2010-2022
 
     farmers_special_contributing_system TEXT,--2013-2020
     relationship_with_other_entities TEXT,--2013-2020
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS enrollment_staging (
     ccc TEXT,
     cc_address TEXT,
 --    cc_activity_cnae2009 TEXT NULL, --2009-now
-    cc_activity_cnae1993_old TEXT, --until 2009
+    cc_activity_cnae1993 TEXT, --2004-2008
     cc_employees_number INTEGER,
     cc_first_employee_start_date TEXT,
     cc_relationship_type TEXT,
@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS enrollment_staging (
     initial_contribution_group_modification_date TEXT, --2005-now
     initial_contribution_group TEXT --2005-now
     
---    cc_activity_cnae1993_new TEXT --until 2009
+--    cc_activity_cnae1993 TEXT, --2010-2022
     
 --    farmers_special_contributing_system TEXT,--2013-now
 --    relationship_with_other_entities TEXT,--2013-now
@@ -106,7 +106,6 @@ CREATE TABLE IF NOT EXISTS enrollment_staging (
 );
 
 -- Step 2: Import data into the staging table
--- CHANGE FILE PATH!!!!!!
 COPY enrollment_staging (
     ipf,
     contribution_regime,
@@ -121,7 +120,7 @@ COPY enrollment_staging (
     ccc,
     cc_address,
 --    cc_activity_cnae2009,
-    cc_activity_cnae1993_old,
+    cc_activity_cnae1993,--2004-2008
     cc_employees_number,
     cc_first_employee_start_date,
     cc_relationship_type,
@@ -143,7 +142,7 @@ COPY enrollment_staging (
     initial_contribution_group_modification_date,
     initial_contribution_group
 
---    cc_activity_cnae1993_new
+--    cc_activity_cnae1993 --2010-2022
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,
@@ -173,7 +172,7 @@ INSERT INTO mcvl:year.enrollment (
     ccc,
     cc_address,
 --    cc_activity_cnae2009,
-    cc_activity_cnae1993_old,
+    cc_activity_cnae1993,
     cc_employees_number,
     cc_first_employee_start_date,
     cc_relationship_type,
@@ -192,7 +191,7 @@ INSERT INTO mcvl:year.enrollment (
     initial_contribution_group_modification_date,
     initial_contribution_group
 
---    cc_activity_cnae1993_new
+--    cc_activity_cnae1993
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,
@@ -219,7 +218,7 @@ SELECT
     ccc,
     cc_address,
 --    cc_activity_cnae2009,
-    cc_activity_cnae1993_old,
+    cc_activity_cnae1993,
     cc_employees_number,
     to_valid_date(cc_first_employee_start_date) AS cc_first_employee_start_date,
     cc_relationship_type,
@@ -238,7 +237,7 @@ SELECT
     to_valid_date(initial_contribution_group_modification_date) AS initial_contribution_group_modification_date,
     initial_contribution_group
     
---    cc_activity_cnae1993_new
+--    cc_activity_cnae1993
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,
