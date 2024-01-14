@@ -22,8 +22,6 @@ Notes:
 
 CREATE OR REPLACE FUNCTION update_indexes_for_enrollment(schema_name TEXT) RETURNS VOID AS $$
 BEGIN
-    -- Start a transaction
-    START TRANSACTION;
 
     -- Single Column Indexes
     EXECUTE 'DROP INDEX IF EXISTS ' || schema_name || '.idx_enrollment_ipf;';
@@ -50,12 +48,9 @@ BEGIN
     -- Analyze the table
     EXECUTE 'ANALYZE ' || schema_name || '.enrollment;';
 
-    -- Commit the transaction
-    COMMIT;
 EXCEPTION
     WHEN OTHERS THEN
-        -- Rollback the transaction in case of an error
-        ROLLBACK;
+
         RAISE;
 END;
 $$ LANGUAGE plpgsql;

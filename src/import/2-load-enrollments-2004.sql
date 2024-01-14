@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     contribution_regime TEXT,
     contribution_group TEXT,
     job_contract_type TEXT,
-    part_time_coefficient NUMERIC,
+    part_time_coefficient NUMERIC(12, 2),
     real_date_start_enrollment DATE,
     real_date_end_enrollment DATE,
     end_enrollment_cause TEXT,
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     ccc TEXT,
     cc_address TEXT,
     cc_activity_cnae2009 TEXT NULL, --2009-now
-    cc_activity_cnae1993_old TEXT, --until 2009
+--    cc_activity_cnae1993 TEXT, --2004-2010
     cc_employees_number INTEGER,
     cc_first_employee_start_date DATE,
     cc_relationship_type TEXT,
@@ -33,16 +33,16 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     main_cc_province TEXT,
     first_contract_modification_date DATE, --since 2005
     first_contract_type TEXT, --since 2005
-    first_part_time_coefficient NUMERIC, --since 2005
+    first_part_time_coefficient NUMERIC(12, 2), --since 2005
     
     second_contract_modification_date DATE, --since 2005
     second_contract_type TEXT, --since 2005
-    second_part_time_coefficient NUMERIC, --since 2005
+    second_part_time_coefficient NUMERIC(12, 2), --since 2005
     
     initial_contribution_group_modification_date DATE, --since 2005
     initial_contribution_group TEXT, --since 2005
     
-    cc_activity_cnae1993_new TEXT, --2010-now
+    cc_activity_cnae1993 TEXT, --2010-now
 
     farmers_special_contributing_system TEXT,--2013-2020
     relationship_with_other_entities TEXT,--2013-2020
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS enrollment_staging (
     ccc TEXT,
     cc_address TEXT,
 --    cc_activity_cnae2009 TEXT NULL, --2009-now
-    cc_activity_cnae1993_old TEXT, --until 2009
+    cc_activity_cnae1993 TEXT, --until 2009
     cc_employees_number INTEGER,
     cc_first_employee_start_date TEXT,
     cc_relationship_type TEXT,
@@ -122,7 +122,7 @@ COPY enrollment_staging (
     ccc,
     cc_address,
 --    cc_activity_cnae2009,
-    cc_activity_cnae1993_old,
+    cc_activity_cnae1993,
     cc_employees_number,
     cc_first_employee_start_date,
     cc_relationship_type,
@@ -145,7 +145,7 @@ COPY enrollment_staging (
     initial_contribution_group_modification_date,
     initial_contribution_group
 
---    cc_activity_cnae1993_new
+--    cc_activity_cnae1993
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,
@@ -175,7 +175,7 @@ INSERT INTO mcvl:year.enrollment (
     ccc,
     cc_address,
 --    cc_activity_cnae2009,
-    cc_activity_cnae1993_old,
+    cc_activity_cnae1993,
     cc_employees_number,
     cc_first_employee_start_date,
     cc_relationship_type,
@@ -195,7 +195,7 @@ INSERT INTO mcvl:year.enrollment (
     initial_contribution_group_modification_date,
     initial_contribution_group
 
---    cc_activity_cnae1993_new
+--    cc_activity_cnae1993
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,
@@ -214,7 +214,7 @@ SELECT
     contribution_regime,
     contribution_group,
     job_contract_type,
-    NULLIF(TRIM(part_time_coefficient), '')::NUMERIC AS part_time_coefficient,
+    NULLIF(TRIM(part_time_coefficient), '')::NUMERIC(12, 2) AS part_time_coefficient,
     to_valid_date(real_date_start_enrollment) AS real_date_start_enrollment,
     to_valid_date(real_date_end_enrollment) AS real_date_end_enrollment,
     end_enrollment_cause,
@@ -222,7 +222,7 @@ SELECT
     ccc,
     cc_address,
 --    cc_activity_cnae2009,
-    cc_activity_cnae1993_old,
+    cc_activity_cnae1993,
     cc_employees_number,
     to_valid_date(cc_first_employee_start_date) AS cc_first_employee_start_date,
     cc_relationship_type,
@@ -235,14 +235,14 @@ SELECT
     main_cc_province,
     to_valid_date(first_contract_modification_date) AS first_contract_modification_date,
     first_contract_type,
-    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC AS first_part_time_coefficient,
+    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC(12, 2) AS first_part_time_coefficient,
     to_valid_date(second_contract_modification_date) AS second_contract_modification_date,
     second_contract_type,
-    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC AS first_part_time_coefficient,
+    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC(12, 2) AS first_part_time_coefficient,
     to_valid_date(initial_contribution_group_modification_date) AS initial_contribution_group_modification_date,
     initial_contribution_group
     
---    cc_activity_cnae1993_new
+--    cc_activity_cnae1993
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,

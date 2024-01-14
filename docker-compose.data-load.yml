@@ -1,0 +1,37 @@
+version: '3'
+
+services:
+  postgis:
+    image: postgis/postgis
+    container_name: postgis_data_load
+    environment:
+      POSTGRES_DB: mcvl
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+    ports:
+      - "5433:5432"  # Avoid conflict with the regular instance
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - .:/project
+      - /home/benizar/sandbox:/data
+      - ./init-data-load.sh:/docker-entrypoint-initdb.d/init-data-load.sh
+
+  # Optionally include pgAdmin if needed for checking performance charts. Or save memory for the bulk load.
+#  pgadmin:
+#    image: dpage/pgadmin4
+#    container_name: pgadmin4_data_load
+#    environment:
+#      PGADMIN_DEFAULT_EMAIL: user@email.com
+#      PGADMIN_DEFAULT_PASSWORD: user
+#    ports:
+#      - "5051:80"  # Avoid conflict
+#    depends_on:
+#      - postgis
+#    volumes:
+#      - pgadmin_data:/var/lib/pgadmin
+#      - .:/project
+
+volumes:
+  postgis_data:
+#  pgadmin_data:
+

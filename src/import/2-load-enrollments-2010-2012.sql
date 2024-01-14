@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     contribution_regime TEXT,
     contribution_group TEXT,
     job_contract_type TEXT,
-    part_time_coefficient NUMERIC,
+    part_time_coefficient NUMERIC(12, 2),
     real_date_start_enrollment DATE,
     real_date_end_enrollment DATE,
     end_enrollment_cause TEXT,
@@ -33,11 +33,11 @@ CREATE TABLE IF NOT EXISTS mcvl:year.enrollment (
     main_cc_province TEXT,
     first_contract_modification_date DATE, --since 2005
     first_contract_type TEXT, --since 2005
-    first_part_time_coefficient NUMERIC, --since 2005
+    first_part_time_coefficient NUMERIC(12, 2), --since 2005
     
     second_contract_modification_date DATE, --since 2005
     second_contract_type TEXT, --since 2005
-    second_part_time_coefficient NUMERIC, --since 2005
+    second_part_time_coefficient NUMERIC(12, 2), --since 2005
     
     initial_contribution_group_modification_date DATE, --since 2005
     initial_contribution_group TEXT, --since 2005
@@ -210,7 +210,7 @@ SELECT
     contribution_regime,
     contribution_group,
     job_contract_type,
-    NULLIF(TRIM(part_time_coefficient), '')::NUMERIC AS part_time_coefficient,
+    NULLIF(TRIM(part_time_coefficient), '')::NUMERIC(12, 2) AS part_time_coefficient,
     to_valid_date(real_date_start_enrollment) AS real_date_start_enrollment,
     to_valid_date(real_date_end_enrollment) AS real_date_end_enrollment,
     end_enrollment_cause,
@@ -230,10 +230,10 @@ SELECT
     main_cc_province,
     to_valid_date(first_contract_modification_date) AS first_contract_modification_date,
     first_contract_type,
-    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC AS first_part_time_coefficient,
+    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC(12, 2) AS first_part_time_coefficient,
     to_valid_date(second_contract_modification_date) AS second_contract_modification_date,
     second_contract_type,
-    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC AS first_part_time_coefficient,
+    NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC(12, 2) AS first_part_time_coefficient,
     to_valid_date(initial_contribution_group_modification_date) AS initial_contribution_group_modification_date,
     initial_contribution_group,
     

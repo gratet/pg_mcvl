@@ -12,23 +12,23 @@ CREATE TABLE IF NOT EXISTS mcvl:year.tax_data (
     province TEXT,
     retribution_type TEXT,
     retribution_subtype TEXT,
-    monetary_retribution NUMERIC, --2006-2015
-    monetary_retribution_noil NUMERIC, --2016-2022
-    monetary_species_retribution_il NUMERIC, --2016
-    monetary_retribution_il NUMERIC, --2017-2022
-    withholding NUMERIC, --2006-2015
-    withholding_monetary_noil NUMERIC, --2016-2022
-    withholding_il NUMERIC, --2016
-    withholding_monetary_il NUMERIC, --2017-2022
-    species_retribution NUMERIC, --2006-2015
-    species_retribution_noil NUMERIC, --2016-2022
-    species_retribution_il NUMERIC, --2017-2022
-    set_monetary_retribution NUMERIC, --2006-2015
-    set_species_retribution_noil NUMERIC, --2016-2022
-    set_species_retribution_il NUMERIC, --2017-2022
-    get_monetary_retribution NUMERIC, --2006-2015
-    get_species_retribution_noil NUMERIC, --2016-2022
-    get_species_retribution_il NUMERIC, --2016-2022
+    monetary_retribution NUMERIC(12, 2), --2006-2015
+    monetary_retribution_noil NUMERIC(12, 2), --2016-2022
+    monetary_species_retribution_il NUMERIC(12, 2), --2016
+    monetary_retribution_il NUMERIC(12, 2), --2017-2022
+    withholding NUMERIC(12, 2), --2006-2015
+    withholding_monetary_noil NUMERIC(12, 2), --2016-2022
+    withholding_il NUMERIC(12, 2), --2016
+    withholding_monetary_il NUMERIC(12, 2), --2017-2022
+    species_retribution NUMERIC(12, 2), --2006-2015
+    species_retribution_noil NUMERIC(12, 2), --2016-2022
+    species_retribution_il NUMERIC(12, 2), --2017-2022
+    set_monetary_retribution NUMERIC(12, 2), --2006-2015
+    set_species_retribution_noil NUMERIC(12, 2), --2016-2022
+    set_species_retribution_il NUMERIC(12, 2), --2017-2022
+    get_monetary_retribution NUMERIC(12, 2), --2006-2015
+    get_species_retribution_noil NUMERIC(12, 2), --2016-2022
+    get_species_retribution_il NUMERIC(12, 2), --2016-2022
     autonomous_cities TEXT,
     birth_year INTEGER,
     family_status TEXT,
@@ -38,10 +38,10 @@ CREATE TABLE IF NOT EXISTS mcvl:year.tax_data (
     mobility1 TEXT, --2006-2014
     mobility2 TEXT, --2015
     mobility3 TEXT, --2015-2022
-    reductions NUMERIC,
-    deductible_expenses NUMERIC,
-    compensating_pensions NUMERIC,
-    child_support NUMERIC,
+    reductions NUMERIC(12, 2),
+    deductible_expenses NUMERIC(12, 2),
+    compensating_pensions NUMERIC(12, 2),
+    child_support NUMERIC(12, 2),
     progeny_under3 INTEGER,
     progeny_under3_inc INTEGER,
     progeny_other INTEGER,
@@ -73,23 +73,23 @@ CREATE TEMP TABLE IF NOT EXISTS tax_data_staging (
     province TEXT,
     retribution_type TEXT,
     retribution_subtype TEXT,
-    monetary_retribution NUMERIC, --2006-2015
-    -- monetary_retribution_noil NUMERIC, --2016-2022
-    -- monetary_species_retribution_il NUMERIC, --2016
-    -- monetary_retribution_il NUMERIC, --2017-2022
-    withholding NUMERIC, --2006-2015
-    -- withholding_monetary_noil NUMERIC, --2016-2022
-    -- withholding_il NUMERIC, --2016
-    -- withholding_monetary_il NUMERIC, --2017-2022
-    species_retribution NUMERIC, --2006-2015
-    -- species_retribution_noil NUMERIC, --2016-2022
-    -- species_retribution_il NUMERIC, --2017-2022
-    set_monetary_retribution NUMERIC, --2006-2015
-    -- set_species_retribution_noil NUMERIC, --2016-2022
-    -- set_species_retribution_il NUMERIC, --2017-2022
-    get_monetary_retribution NUMERIC, --2006-2015
-    -- get_species_retribution_noil NUMERIC, --2016-2022
-    -- get_species_retribution_il NUMERIC, --2016-2022
+    monetary_retribution NUMERIC(12, 2), --2006-2015
+    -- monetary_retribution_noil NUMERIC(12, 2), --2016-2022
+    -- monetary_species_retribution_il NUMERIC(12, 2), --2016
+    -- monetary_retribution_il NUMERIC(12, 2), --2017-2022
+    withholding NUMERIC(12, 2), --2006-2015
+    -- withholding_monetary_noil NUMERIC(12, 2), --2016-2022
+    -- withholding_il NUMERIC(12, 2), --2016
+    -- withholding_monetary_il NUMERIC(12, 2), --2017-2022
+    species_retribution NUMERIC(12, 2), --2006-2015
+    -- species_retribution_noil NUMERIC(12, 2), --2016-2022
+    -- species_retribution_il NUMERIC(12, 2), --2017-2022
+    set_monetary_retribution NUMERIC(12, 2), --2006-2015
+    -- set_species_retribution_noil NUMERIC(12, 2), --2016-2022
+    -- set_species_retribution_il NUMERIC(12, 2), --2017-2022
+    get_monetary_retribution NUMERIC(12, 2), --2006-2015
+    -- get_species_retribution_noil NUMERIC(12, 2), --2016-2022
+    -- get_species_retribution_il NUMERIC(12, 2), --2016-2022
     autonomous_cities TEXT,
     birth_year INTEGER,
     family_status TEXT,
@@ -99,10 +99,10 @@ CREATE TEMP TABLE IF NOT EXISTS tax_data_staging (
     -- mobility1 TEXT, --2006-2014
     mobility2 TEXT, --2015
     mobility3 TEXT, --2015-2022
-    reductions NUMERIC,
-    deductible_expenses NUMERIC,
-    compensating_pensions NUMERIC,
-    child_support NUMERIC,
+    reductions NUMERIC(12, 2),
+    deductible_expenses NUMERIC(12, 2),
+    compensating_pensions NUMERIC(12, 2),
+    child_support NUMERIC(12, 2),
     progeny_under3 INTEGER,
     progeny_under3_inc INTEGER,
     progeny_other INTEGER,
@@ -134,21 +134,21 @@ COPY tax_data_staging (
     province,
     retribution_type,
     retribution_subtype,
-    monetary_retribution NUMERIC, --2006-2015
+    monetary_retribution NUMERIC(12, 2), --2006-2015
     -- monetary_retribution_noil, --2016-2022
-    -- monetary_species_retribution_il NUMERIC, --2016
+    -- monetary_species_retribution_il NUMERIC(12, 2), --2016
     -- monetary_retribution_il, --2017-2022
-    withholding NUMERIC, --2006-2015
+    withholding NUMERIC(12, 2), --2006-2015
     -- withholding_monetary_noil, --2016-2022
-    -- withholding_il NUMERIC, --2016
+    -- withholding_il NUMERIC(12, 2), --2016
     -- withholding_monetary_il, --2017-2022
-    species_retribution NUMERIC, --2006-2015
+    species_retribution NUMERIC(12, 2), --2006-2015
     -- species_retribution_noil, --2016-2022
     -- species_retribution_il, --2017-2022
-    set_monetary_retribution NUMERIC, --2006-2015
+    set_monetary_retribution NUMERIC(12, 2), --2006-2015
     -- set_species_retribution_noil, --2016-2022
     -- set_species_retribution_il, --2017-2022
-    get_monetary_retribution NUMERIC, --2006-2015
+    get_monetary_retribution NUMERIC(12, 2), --2006-2015
     -- get_species_retribution_noil, --2016-2022
     -- get_species_retribution_il, --2016-2022
     autonomous_cities,
