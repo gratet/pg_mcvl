@@ -3,7 +3,7 @@ version: '3'
 services:
   postgis:
     image: postgis/postgis
-    container_name: postgis_data_load
+    container_name: postgis
     environment:
       POSTGRES_DB: mcvl
       POSTGRES_USER: user

@@ -314,4 +314,7 @@ FROM tax_data_staging;
 
 DROP TABLE tax_data_staging;
 
+-- After loading data, attach the table as a partition to the main table
+ALTER TABLE mcvl.tax_data ATTACH PARTITION mcvl:year.tax_data FOR VALUES IN (:year);
+
 COMMIT;

@@ -210,5 +210,9 @@ FROM
 -- Step 4: Clean up
 DROP TABLE IF EXISTS contribution_staging;
 
+-- After loading data, attach the table as a partition to the main table
+ALTER TABLE mcvl.contribution ATTACH PARTITION mcvl:year.contribution FOR VALUES IN (:year);
+
+
 COMMIT;
 

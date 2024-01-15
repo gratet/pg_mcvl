@@ -56,7 +56,7 @@ for YEAR in "${DATASET[@]}"; do
         FILE_PATTERN="*$YEAR*PERSONAL*.*"
     elif [ "$DATATABLE" == "enrollment" ]; then
         if [ "$YEAR" -ge 2021 ] && [ "$YEAR" -lt 2023 ]; then
-            SQL_SCRIPT_PATH+="2-load-enrollments-2013-2022.sql"
+            SQL_SCRIPT_PATH+="2-load-enrollments-2021-2022.sql"
         elif [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2021 ]; then
             SQL_SCRIPT_PATH+="2-load-enrollments-2013-2020.sql"
         elif [ "$YEAR" -ge 2009 ] && [ "$YEAR" -lt 2013 ]; then

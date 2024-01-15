@@ -2,7 +2,7 @@ version: '3'
 
 services:
   postgis:
-    image: postgis/postgis
+    image: postgis/postgis:13-3.4
     container_name: postgis
     environment:
       POSTGRES_DB: mcvl
@@ -16,7 +16,7 @@ services:
       - /home/benizar/sandbox:/data
 
   pgadmin:
-    image: dpage/pgadmin4
+    image: dpage/pgadmin4:8.2
     container_name: pgadmin4
     environment:
       PGADMIN_DEFAULT_EMAIL: user@email.com

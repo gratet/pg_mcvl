@@ -1,6 +1,9 @@
---DROP TABLE IF EXISTS person;
-CREATE TABLE IF NOT EXISTS person (
-    dataset INTEGER CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
+
+CREATE SCHEMA IF NOT EXISTS mcvl;
+
+CREATE TABLE IF NOT EXISTS mcvl.person (
+    dataset SMALLINT CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
+    
     ipf TEXT NOT NULL,
     birth_date DATE,
     gender TEXT,
@@ -12,4 +15,5 @@ CREATE TABLE IF NOT EXISTS person (
     
     birth_country TEXT NULL, -- since 2004
     education_level TEXT NULL --since 2004
-);
+
+) PARTITION BY LIST (dataset);

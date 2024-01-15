@@ -151,8 +151,8 @@ COPY enrollment_staging (
     enrollment_register_date,
     enrollment_leave_date,
     
-    colective_agreement_1 TEXT, --2021-now
-    colective_agreement_2 TEXT --2021-now
+    colective_agreement_1, --2021-now
+    colective_agreement_2 --2021-now
 )
 FROM :file_path WITH (FORMAT csv, DELIMITER ';');
 
@@ -197,8 +197,8 @@ INSERT INTO mcvl:year.enrollment (
     enrollment_register_date,
     enrollment_leave_date,
     
-    colective_agreement_1 TEXT, --2021-now
-    colective_agreement_2 TEXT --2021-now
+    colective_agreement_1, --2021-now
+    colective_agreement_2 --2021-now
     
 )
 SELECT
@@ -243,13 +243,16 @@ SELECT
     to_valid_date(enrollment_register_date) AS enrollment_register_date,
     to_valid_date(enrollment_leave_date) AS enrollment_leave_date,
         
-    colective_agreement_1 TEXT, --2021-now
-    colective_agreement_2 TEXT --2021-now
+    colective_agreement_1, --2021-now
+    colective_agreement_2 --2021-now
     
 FROM enrollment_staging;
 
 -- Step 4: Clean up the staging table
 DROP TABLE enrollment_staging;
+
+-- After loading data, attach the table as a partition to the main table
+ALTER TABLE mcvl.enrollment ATTACH PARTITION mcvl:year.enrollment FOR VALUES IN (:year);
 
 COMMIT;
 

@@ -1,5 +1,7 @@
 
-CREATE TABLE IF NOT EXISTS cohabitating (
+CREATE SCHEMA IF NOT EXISTS mcvl;
+
+CREATE TABLE IF NOT EXISTS mcvl.cohabitating (
 
     dataset SMALLINT CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted during bulk import
 
@@ -25,5 +27,5 @@ CREATE TABLE IF NOT EXISTS cohabitating (
     birth_date_10 DATE,
     gender_10 TEXT
 
-);
+) PARTITION BY LIST (dataset);
 
