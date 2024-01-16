@@ -67,7 +67,7 @@ for YEAR in "${DATASET[@]}"; do
             SQL_SCRIPT_PATH+="2-load-enrollments-2004.sql"
         fi
         FILE_PATTERN="*$YEAR*AFILIAD*.*"
-    elif [ "$DATATABLE" == "contribution_1_12" ]; then
+    elif [ "$DATATABLE" == "contribution_1_9" ]; then
         if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
             SQL_SCRIPT_PATH+="3-load-contributions_1_12-2013-2022.sql"
         elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
@@ -75,7 +75,17 @@ for YEAR in "${DATASET[@]}"; do
         elif [ "$YEAR" -lt 2005 ]; then
             SQL_SCRIPT_PATH+="3-load-contributions_1_12-2004.sql"
         fi
-        FILE_PATTERN="*$YEAR*COTIZA[1-9]_CDF.* *$YEAR*COTIZA1[0-2]_CDF.*"
+        FILE_PATTERN="*$YEAR*COTIZA[1-9]_CDF.*"
+        
+    elif [ "$DATATABLE" == "contribution_10_12" ]; then
+        if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
+            SQL_SCRIPT_PATH+="3-load-contributions_1_12-2013-2022.sql"
+        elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="3-load-contributions_1_12-2005-2012.sql"
+        elif [ "$YEAR" -lt 2005 ]; then
+            SQL_SCRIPT_PATH+="3-load-contributions_1_12-2004.sql"
+        fi
+        FILE_PATTERN="*$YEAR*COTIZA1[0-2]_CDF.*"
     elif [ "$DATATABLE" == "contribution_13" ]; then
         if [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2023 ]; then
             SQL_SCRIPT_PATH+="3-load-contributions_13-2013-2022.sql"

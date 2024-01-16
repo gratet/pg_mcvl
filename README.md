@@ -10,8 +10,9 @@ TODO: Todo en SQL creando una función para la importación??? El único problem
 
 docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable person"
 docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable enrollment"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_1_12"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_1_13"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_1_9"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_10_12"
+docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_13"
 docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable pension"
 docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable cohabitating"
 docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable tax_data"
