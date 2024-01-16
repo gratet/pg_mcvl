@@ -21,7 +21,10 @@ Notes:
 */
 
 CREATE OR REPLACE FUNCTION update_indexes_for_enrollment(schema_name TEXT) RETURNS VOID AS $$
+DECLARE 
+    year SMALLINT;
 BEGIN
+    year := SUBSTRING(schema_name FROM 5);
 
     -- Single Column Indexes
     EXECUTE 'DROP INDEX IF EXISTS ' || schema_name || '.idx_enrollment_ipf;';
@@ -47,6 +50,9 @@ BEGIN
 
     -- Analyze the table
     EXECUTE 'ANALYZE ' || schema_name || '.enrollment;';
+    
+    -- After indexing the data, attach the table as a partition to the main table
+    EXECUTE 'ALTER TABLE mcvl.enrollment ATTACH PARTITION ' || schema_name || '.enrollment FOR VALUES IN (' || year || ');';
 
 EXCEPTION
     WHEN OTHERS THEN

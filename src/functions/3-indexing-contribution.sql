@@ -20,7 +20,10 @@ Notes:
 */
 
 CREATE OR REPLACE FUNCTION update_indexes_for_contribution(schema_name TEXT) RETURNS VOID AS $$
+DECLARE 
+    year SMALLINT;
 BEGIN
+    year := SUBSTRING(schema_name FROM 5);
 
     -- Drop existing indexes if they exist and recreate them
     -- Indexes for the 'ipf' and 'year' fields
@@ -37,6 +40,9 @@ BEGIN
 
     -- Analyze the table
     EXECUTE 'ANALYZE ' || schema_name || '.contribution;';
+    
+    -- After indexing the data, attach the table as a partition to the main table
+    EXECUTE 'ALTER TABLE mcvl.contribution ATTACH PARTITION ' || schema_name || '.contribution FOR VALUES IN (' || year || ');';
 
 EXCEPTION
     WHEN OTHERS THEN

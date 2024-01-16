@@ -252,8 +252,5 @@ FROM enrollment_staging;
 -- Step 4: Clean up the staging table
 DROP TABLE enrollment_staging;
 
--- After loading data, attach the table as a partition to the main table
-ALTER TABLE mcvl.enrollment ATTACH PARTITION mcvl:year.enrollment FOR VALUES IN (:year);
-
 COMMIT;
 

@@ -73,8 +73,5 @@ FROM person_staging;
 
 DROP TABLE person_staging;
 
--- After loading data, attach the table as a partition to the main table
-ALTER TABLE mcvl.person ATTACH PARTITION mcvl:year.person FOR VALUES IN (:year);
-
 COMMIT;
 

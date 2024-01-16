@@ -88,8 +88,5 @@ FROM cohabitating_staging;
 
 DROP TABLE cohabitating_staging;
 
--- After loading data, attach the table as a partition to the main table
-ALTER TABLE mcvl.cohabitating ATTACH PARTITION mcvl:year.cohabitating FOR VALUES IN (:year);
-
 COMMIT;
 

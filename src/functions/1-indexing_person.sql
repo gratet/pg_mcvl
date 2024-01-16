@@ -20,8 +20,11 @@ Notes:
 */
 
 CREATE OR REPLACE FUNCTION update_indexes_for_person(schema_name TEXT) RETURNS VOID AS $$
+DECLARE 
+    year SMALLINT;
 BEGIN
-
+    year := SUBSTRING(schema_name FROM 5);
+    
     -- Drop existing indexes if they exist and recreate them
     -- Unique Index
 --    EXECUTE 'DROP INDEX IF EXISTS ' || schema_name || '.idx_person_ipf;';
@@ -73,6 +76,9 @@ BEGIN
 
     -- Analyze the table
     EXECUTE 'ANALYZE ' || schema_name || '.person;';
+    
+    -- After indexing the data, attach the table as a partition to the main table
+    EXECUTE 'ALTER TABLE mcvl.person ATTACH PARTITION ' || schema_name || '.person FOR VALUES IN (' || year || ');';
 
 EXCEPTION
     WHEN OTHERS THEN

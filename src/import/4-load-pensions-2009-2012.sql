@@ -298,7 +298,4 @@ FROM pension_staging;
 
 DROP TABLE pension_staging;
 
--- After loading data, attach the table as a partition to the main table
-ALTER TABLE mcvl.pension ATTACH PARTITION mcvl:year.pension FOR VALUES IN (:year);
-
 COMMIT;

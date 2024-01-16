@@ -19,7 +19,10 @@ Notes:
 */
 
 CREATE OR REPLACE FUNCTION update_indexes_for_tax_data(schema_name TEXT) RETURNS VOID AS $$
+DECLARE 
+    year SMALLINT;
 BEGIN
+    year := SUBSTRING(schema_name FROM 5);
 
     -- Drop existing index if it exists and recreate it
     -- Index for the 'ipf' field
@@ -29,6 +32,9 @@ BEGIN
 
     -- Analyze the table
     EXECUTE 'ANALYZE ' || schema_name || '.tax_data;';
+    
+    -- After indexing the data, attach the table as a partition to the main table
+    EXECUTE 'ALTER TABLE mcvl.tax_data ATTACH PARTITION ' || schema_name || '.tax_data FOR VALUES IN (' || year || ');';
 
 EXCEPTION
     WHEN OTHERS THEN
