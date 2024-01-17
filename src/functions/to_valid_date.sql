@@ -1,7 +1,7 @@
 
 
 
-CREATE OR REPLACE FUNCTION to_valid_date(date_text TEXT)
+CREATE OR REPLACE FUNCTION mcvl.to_valid_date(date_text TEXT)
 RETURNS DATE AS $$
 
 /*

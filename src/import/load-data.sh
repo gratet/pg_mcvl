@@ -152,9 +152,48 @@ for YEAR in "${DATASET[@]}"; do
         echo "File $FILE processed in $ELAPSED_TIME (hh:mm:ss)."
         
     done
+    
+    # Function to update indexes for each table
+    update_indexes() {
+        local table=$1
+        local update_function=$2
+        echo "Updating indexes for the $table table..."
+        if ! psql -h localhost -p 5432 -U user -d mcvl -c "SELECT $update_function;"; then
+            echo "Error updating indexes for the $table table."
+            # Handle the error as required
+        else
+            echo "Indexes for the $table table updated successfully."
+        fi
+    }
+
+
+    # Update indexes after all data for the table has been imported
+    case $DATATABLE in
+        person)
+            update_indexes "person" "mcvl.update_indexes_for_person('mcvl$YEAR')"
+            ;;
+        enrollment)
+            update_indexes "enrollment" "mcvl.update_indexes_for_enrollment('mcvl$YEAR')"
+            ;;
+        #contribution_1_9 | contribution_10_12 | contribution_13)
+        contribution_13) # Only do this one time
+            update_indexes "contribution" "mcvl.update_indexes_for_contribution('mcvl$YEAR')"
+            ;;
+        pension)
+            update_indexes "pension" "mcvl.update_indexes_for_pension('mcvl$YEAR')"
+            ;;
+        cohabitating)
+            update_indexes "cohabitating" "mcvl.update_indexes_for_cohabitating('mcvl$YEAR')"
+            ;;
+        tax_data)
+            update_indexes "tax_data" "mcvl.update_indexes_for_tax_data('mcvl$YEAR')"
+            ;;
+    esac
 
     echo "Data for year $YEAR imported."
 done
+
+
 
 echo "All data imports for $DATATABLE executed. Revise the log for possible errors while importing."
 

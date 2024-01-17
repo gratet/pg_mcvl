@@ -8,14 +8,11 @@ TODO: Revise if these two pairs are homonym variables in the pension tables.
 ## Imports
 TODO: Todo en SQL creando una función para la importación??? El único problema es el uso de patrones para detectar los ficheros.
 
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable person"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable enrollment"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_1_9"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_10_12"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable contribution_13"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable pension"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable cohabitating"
-docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2020 --datatable tax_data"
+```bash
+for table in person enrollment contribution_1_9 contribution_10_12 contribution_13 pension cohabitating tax_data; do
+    docker exec -it postgis /bin/bash -c "/project/src/import/load-data.sh --dataset 2021 --datatable $table"
+done
+```
 
 
 
@@ -36,12 +33,4 @@ SELECT update_indexes_for_contribution('mcvl2020');
 SELECT update_indexes_for_pension('mcvl2020');
 SELECT update_indexes_for_cohabitating('mcvl2020');
 SELECT update_indexes_for_tax_data('mcvl2020');
-
-SELECT update_indexes_for_person('mcvl2019');
-SELECT update_indexes_for_enrollment('mcvl2019');
-SELECT update_indexes_for_contribution('mcvl2019');
-SELECT update_indexes_for_pension('mcvl2019');
-SELECT update_indexes_for_cohabitating('mcvl2019');
-SELECT update_indexes_for_tax_data('mcvl2019');
-
 ```

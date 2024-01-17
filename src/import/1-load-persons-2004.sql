@@ -60,13 +60,13 @@ INSERT INTO mcvl:year.person (
 SELECT
     :year,
     ipf,
-    to_valid_date(birth_date) AS birth_date,
+    mcvl.to_valid_date(birth_date) AS birth_date,
     gender,
     nationality,
     birth_province,
     first_enrollment_province,
     habitual_residence,
-    to_valid_date(death_date) AS death_date
+    mcvl.to_valid_date(death_date) AS death_date
 --    birth_country, --2005-2022
 --    education_level --2005-2022
 FROM person_staging;

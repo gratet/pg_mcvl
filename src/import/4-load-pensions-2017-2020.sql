@@ -245,11 +245,11 @@ SELECT
     pension_type 						,
     causing_person_situation 					, --2005-2022
     disability_degree 						,
-    to_valid_date(disability_date)      			,
+    mcvl.to_valid_date(disability_date)      			,
     sovi_regulation 						, --2005-2022
     type_of_minimum 						, --2005-2022
     pension_regime 						,
-    to_valid_date(start_date)					,
+    mcvl.to_valid_date(start_date)					,
     regulation_base/100 AS regulation_base			,
     regulation_base_percentage/100 AS regulation_base_percentage,
 --    contributed_years 						, --2004
@@ -263,10 +263,10 @@ SELECT
     monthly_minimum_guarantee/100 AS monthly_minimum_guarantee 	, --2005-2022
     monthly_other_supplements/100 AS monthly_other_supplements 	,
     monthly_total/100 AS monthly_total 				, --2005-2022
---    to_valid_date(status_leave_date)				, --2004
+--    mcvl.to_valid_date(status_leave_date)				, --2004
 --    status_leave						, --2004
     status			 				, --2005-2022
-    to_valid_date(status_date)					, --2005-2022
+    mcvl.to_valid_date(status_date)					, --2005-2022
 --    province	 						, --2004-2005
     province							, --2006-2022
 --    causing_person_holders					, --2005-2016
@@ -284,7 +284,7 @@ SELECT
     limited_pension						, --2009-2022 - 1/0
     max_limit_reduction_coefficient/100 AS max_limit_reduction_coefficient		, --2013-2022
     pension_job_compatibility					, --2013-2022
-    to_valid_date(regular_retirement_date)			, --2013-2022
+    mcvl.to_valid_date(regular_retirement_date)			, --2013-2022
     regular_contributed_months					, --2013-2022
     contributed_months						, --2013-2022
     contributed_years_percentage/100 AS contributed_years_percentage			, --2013-2022

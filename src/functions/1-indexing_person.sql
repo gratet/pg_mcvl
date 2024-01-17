@@ -19,7 +19,7 @@ Notes:
     - Review the indexes and their impact on performance, especially in large databases.
 */
 
-CREATE OR REPLACE FUNCTION update_indexes_for_person(schema_name TEXT) RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION mcvl.update_indexes_for_person(schema_name TEXT) RETURNS VOID AS $$
 DECLARE 
     year SMALLINT;
 BEGIN

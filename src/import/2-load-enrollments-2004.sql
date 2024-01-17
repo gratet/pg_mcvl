@@ -215,8 +215,8 @@ SELECT
     contribution_group,
     job_contract_type,
     NULLIF(TRIM(part_time_coefficient), '')::NUMERIC(12, 2) AS part_time_coefficient,
-    to_valid_date(real_date_start_enrollment) AS real_date_start_enrollment,
-    to_valid_date(real_date_end_enrollment) AS real_date_end_enrollment,
+    mcvl.to_valid_date(real_date_start_enrollment) AS real_date_start_enrollment,
+    mcvl.to_valid_date(real_date_end_enrollment) AS real_date_end_enrollment,
     end_enrollment_cause,
     disability_in_enrollment,
     ccc,
@@ -224,7 +224,7 @@ SELECT
 --    cc_activity_cnae2009,
     cc_activity_cnae1993,
     cc_employees_number,
-    to_valid_date(cc_first_employee_start_date) AS cc_first_employee_start_date,
+    mcvl.to_valid_date(cc_first_employee_start_date) AS cc_first_employee_start_date,
     cc_relationship_type,
     cc_special_collective,
     employer_id_type,
@@ -233,21 +233,21 @@ SELECT
 
     main_ccc,
     main_cc_province,
-    to_valid_date(first_contract_modification_date) AS first_contract_modification_date,
+    mcvl.to_valid_date(first_contract_modification_date) AS first_contract_modification_date,
     first_contract_type,
     NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC(12, 2) AS first_part_time_coefficient,
-    to_valid_date(second_contract_modification_date) AS second_contract_modification_date,
+    mcvl.to_valid_date(second_contract_modification_date) AS second_contract_modification_date,
     second_contract_type,
     NULLIF(TRIM(first_part_time_coefficient), '')::NUMERIC(12, 2) AS first_part_time_coefficient,
-    to_valid_date(initial_contribution_group_modification_date) AS initial_contribution_group_modification_date,
+    mcvl.to_valid_date(initial_contribution_group_modification_date) AS initial_contribution_group_modification_date,
     initial_contribution_group
     
 --    cc_activity_cnae1993
 
 --    farmers_special_contributing_system,
 --    relationship_with_other_entities,
---    to_valid_date(enrollment_register_date) AS enrollment_register_date,
---    to_valid_date(enrollment_leave_date) AS enrollment_leave_date
+--    mcvl.to_valid_date(enrollment_register_date) AS enrollment_register_date,
+--    mcvl.to_valid_date(enrollment_leave_date) AS enrollment_leave_date
         
 --    colective_agreement_1 TEXT, --2021-now
 --    colective_agreement_2 TEXT --2021-now
