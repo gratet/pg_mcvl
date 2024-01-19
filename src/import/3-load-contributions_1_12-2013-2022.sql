@@ -4,7 +4,8 @@ CREATE SCHEMA IF NOT EXISTS mcvl:year;
 
 CREATE TABLE IF NOT EXISTS mcvl:year.contribution (
 
-    dataset SMALLINT CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL, --Meta MCVL, inserted in bulk import
+    --Meta MCVL, inserted in bulk import
+    dataset SMALLINT CHECK (dataset >= 1000 AND dataset <= 9999) NOT NULL,
     
     ipf TEXT NOT NULL,
     ccc TEXT NOT NULL,
@@ -14,7 +15,9 @@ CREATE TABLE IF NOT EXISTS mcvl:year.contribution (
     real_date_end_enrollment DATE,--2004-2012
     enrollment_leave_date DATE,--2004-2012
     
-    year SMALLINT, --2004-2012
+    contribution_group TEXT, --2004-2012
+    
+    year SMALLINT,
 
     jan NUMERIC(12, 2),
     jan_pro NUMERIC(12, 2),--2004
@@ -52,10 +55,11 @@ CREATE TEMP TABLE IF NOT EXISTS contribution_staging (
     ipf TEXT NOT NULL,
     ccc TEXT NOT NULL,
     
---    real_date_start_enrollment DATE, --2004-2012
---    enrollment_register_date DATE,--2004-2012
---    real_date_end_enrollment DATE,--2004-2012
---    enrollment_leave_date DATE,--2004-2012
+--    real_date_start_enrollment TEXT, --2004-2012
+--    enrollment_register_date TEXT,--2004-2012
+--    real_date_end_enrollment TEXT,--2004-2012
+--    enrollment_leave_date TEXT,--2004-2012
+--    contribution_group TEXT, --2004-2012
     
     year SMALLINT, --2004-2012
 
@@ -98,6 +102,7 @@ COPY contribution_staging (
 --    enrollment_register_date, 
 --    real_date_end_enrollment, 
 --    enrollment_leave_date, 
+--    contribution_group,
     year, 
     jan, 
 --    jan_pro, 
@@ -138,6 +143,7 @@ INSERT INTO mcvl:year.contribution (
 --    enrollment_register_date, 
 --    real_date_end_enrollment, 
 --    enrollment_leave_date, 
+--    contribution_group,
     year, 
     jan, 
 --    jan_pro, 
@@ -175,6 +181,7 @@ SELECT
 --    mcvl.to_valid_date(enrollment_register_date) AS enrollment_register_date,
 --    mcvl.to_valid_date(real_date_end_enrollment) AS real_date_end_enrollment,
 --    mcvl.to_valid_date(enrollment_leave_date) AS enrollment_leave_date,
+--    contribution_group,
     year,
     jan / 100,
 --    jan_pro / 100, 

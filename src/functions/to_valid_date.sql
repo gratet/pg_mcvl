@@ -30,7 +30,12 @@ BEGIN
     -- Try to convert the date as is for 8 characters
     IF LENGTH(date_text) = 8 THEN
         BEGIN
-            result := TO_DATE(date_text, 'YYYYMMDD');
+            -- Check for '00' in the day part and replace with '01'
+            IF SUBSTRING(date_text FROM 7 FOR 2) = '00' THEN
+                result := TO_DATE(LEFT(date_text, 6) || '01', 'YYYYMMDD');
+            ELSE
+                result := TO_DATE(date_text, 'YYYYMMDD');
+            END IF;
         EXCEPTION WHEN others THEN
             result := NULL;
         END;

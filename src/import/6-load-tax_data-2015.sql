@@ -134,21 +134,21 @@ COPY tax_data_staging (
     province,
     retribution_type,
     retribution_subtype,
-    monetary_retribution NUMERIC(12, 2), --2006-2015
+    monetary_retribution, --2006-2015
     -- monetary_retribution_noil, --2016-2022
-    -- monetary_species_retribution_il NUMERIC(12, 2), --2016
+    -- monetary_species_retribution_il, --2016
     -- monetary_retribution_il, --2017-2022
-    withholding NUMERIC(12, 2), --2006-2015
+    withholding, --2006-2015
     -- withholding_monetary_noil, --2016-2022
-    -- withholding_il NUMERIC(12, 2), --2016
+    -- withholding_il, --2016
     -- withholding_monetary_il, --2017-2022
-    species_retribution NUMERIC(12, 2), --2006-2015
+    species_retribution, --2006-2015
     -- species_retribution_noil, --2016-2022
     -- species_retribution_il, --2017-2022
-    set_monetary_retribution NUMERIC(12, 2), --2006-2015
+    set_monetary_retribution, --2006-2015
     -- set_species_retribution_noil, --2016-2022
     -- set_species_retribution_il, --2017-2022
-    get_monetary_retribution NUMERIC(12, 2), --2006-2015
+    get_monetary_retribution, --2006-2015
     -- get_species_retribution_noil, --2016-2022
     -- get_species_retribution_il, --2016-2022
     autonomous_cities,
@@ -156,9 +156,9 @@ COPY tax_data_staging (
     family_status,
     disability,
     contract_type,
-    -- work_activity_extension TEXT, --2006-2014
-    -- mobility1 TEXT, --2006-2014
-    mobility2 TEXT, --2015
+    -- work_activity_extension, --2006-2014
+    -- mobility1, --2006-2014
+    mobility2, --2015
     mobility3, --2015-2022
     reductions,
     deductible_expenses,
@@ -258,23 +258,23 @@ SELECT
     province,
     retribution_type,
     retribution_subtype,
-    -- monetary_retribution/100 AS monetary_retribution, --2006-2015
-    monetary_retribution_noil/100 AS monetary_retribution_noil, --2016-2022
-    monetary_species_retribution_il/100 AS monetary_species_retribution_il, --2016
+    monetary_retribution/100 AS monetary_retribution, --2006-2015
+    -- monetary_retribution_noil/100 AS monetary_retribution_noil, --2016-2022
+    -- monetary_species_retribution_il/100 AS monetary_species_retribution_il, --2016
     -- monetary_retribution_il/100 AS monetary_retribution_il, --2017-2022
-    -- withholding/100 AS withholding, --2006-2015
-    withholding_monetary_noil/100 AS withholding_monetary_noil, --2016-2022
-    withholding_il/100 AS withholding_il, --2016
-    withholding_monetary_il/100 AS withholding_monetary_il, --2017-2022
-    -- species_retribution/100 AS species_retribution, --2006-2015
-    species_retribution_noil/100 AS species_retribution_noil, --2016-2022
-    species_retribution_il/100 AS species_retribution_il, --2017-2022
-    -- set_monetary_retribution/100 AS set_monetary_retribution, --2006-2015
-    set_species_retribution_noil/100 AS set_species_retribution_noil, --2016-2022
-    set_species_retribution_il/100 AS set_species_retribution_il,--2017-2022
-    -- get_monetary_retribution/100 AS get_monetary_retribution, --2006-2015
-    get_species_retribution_noil/100 AS get_species_retribution_noil, --2016-2022
-    get_species_retribution_il/100 AS get_species_retribution_il, --2016-2022
+    withholding/100 AS withholding, --2006-2015
+    -- withholding_monetary_noil/100 AS withholding_monetary_noil, --2016-2022
+    -- withholding_il/100 AS withholding_il, --2016
+    -- withholding_monetary_il/100 AS withholding_monetary_il, --2017-2022
+    species_retribution/100 AS species_retribution, --2006-2015
+    -- species_retribution_noil/100 AS species_retribution_noil, --2016-2022
+    -- species_retribution_il/100 AS species_retribution_il, --2017-2022
+    set_monetary_retribution/100 AS set_monetary_retribution, --2006-2015
+    -- set_species_retribution_noil/100 AS set_species_retribution_noil, --2016-2022
+    -- set_species_retribution_il/100 AS set_species_retribution_il,--2017-2022
+    get_monetary_retribution/100 AS get_monetary_retribution, --2006-2015
+    -- get_species_retribution_noil/100 AS get_species_retribution_noil, --2016-2022
+    -- get_species_retribution_il/100 AS get_species_retribution_il, --2016-2022
     autonomous_cities,
     birth_year,
     family_status,
@@ -282,7 +282,7 @@ SELECT
     contract_type,
     -- work_activity_extension, --2006-2014
     -- mobility1, --2006-2014
-    -- mobility2, --2015
+    mobility2, --2015
     mobility3, --2015-2022
     reductions/100 AS reductions,
     deductible_expenses/100 AS deductible_expenses,

@@ -59,11 +59,17 @@ for YEAR in "${DATASET[@]}"; do
             SQL_SCRIPT_PATH+="2-load-enrollments-2021-2022.sql"
         elif [ "$YEAR" -ge 2013 ] && [ "$YEAR" -lt 2021 ]; then
             SQL_SCRIPT_PATH+="2-load-enrollments-2013-2020.sql"
-        elif [ "$YEAR" -ge 2009 ] && [ "$YEAR" -lt 2013 ]; then
-            SQL_SCRIPT_PATH+="2-load-enrollments-2009-2013.sql"
-        elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2009 ]; then
-            SQL_SCRIPT_PATH+="2-load-enrollments-2005-2008.sql"
-        elif [ "$YEAR" -lt 2005 ]; then
+        elif [ "$YEAR" -ge 2010 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="2-load-enrollments-2010-2012.sql"
+        elif [ "$YEAR" -ge 2010 ] && [ "$YEAR" -lt 2013 ]; then
+            SQL_SCRIPT_PATH+="2-load-enrollments-2010-2012.sql"
+        elif [ "$YEAR" -eq 2009 ]; then
+            SQL_SCRIPT_PATH+="2-load-enrollments-2009.sql"
+        elif [ "$YEAR" -eq 2008 ]; then
+            SQL_SCRIPT_PATH+="2-load-enrollments-2008.sql"    
+        elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2008 ]; then
+            SQL_SCRIPT_PATH+="2-load-enrollments-2005-2007.sql"
+        elif [ "$YEAR" -eq 2004 ]; then
             SQL_SCRIPT_PATH+="2-load-enrollments-2004.sql"
         fi
         FILE_PATTERN="*$YEAR*AFILIAD*.*"
@@ -72,7 +78,7 @@ for YEAR in "${DATASET[@]}"; do
             SQL_SCRIPT_PATH+="3-load-contributions_1_12-2013-2022.sql"
         elif [ "$YEAR" -ge 2005 ] && [ "$YEAR" -lt 2013 ]; then
             SQL_SCRIPT_PATH+="3-load-contributions_1_12-2005-2012.sql"
-        elif [ "$YEAR" -lt 2005 ]; then
+        elif [ "$YEAR" -eq 2004 ]; then
             SQL_SCRIPT_PATH+="3-load-contributions_1_12-2004.sql"
         fi
         FILE_PATTERN="*$YEAR*COTIZA[1-9]_CDF.*"

@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS mcvl.contribution (
     enrollment_register_date DATE,--2004-2012
     real_date_end_enrollment DATE,--2004-2012
     enrollment_leave_date DATE,--2004-2012
+    contribution_group TEXT, --2004-2012
     
     year SMALLINT, --2004-2012
 

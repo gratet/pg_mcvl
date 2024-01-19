@@ -18,19 +18,8 @@ done
 
 ## Removing duplicates
 
-IPF duplicados: Ver "pensionistas de orfandad". ¿Quedarnos solamente con los mayores (p.ej. padres)?
-
-`SELECT * FROM check_duplicate_person('mcvl2020');`
 
 
 ## Indexing
 
-Once the functions are available do:
-```sql
-SELECT update_indexes_for_person('mcvl2020');
-SELECT update_indexes_for_enrollment('mcvl2020');
-SELECT update_indexes_for_contribution('mcvl2020');
-SELECT update_indexes_for_pension('mcvl2020');
-SELECT update_indexes_for_cohabitating('mcvl2020');
-SELECT update_indexes_for_tax_data('mcvl2020');
-```
+
