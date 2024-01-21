@@ -74,7 +74,7 @@ CREATE TEMP TABLE IF NOT EXISTS contribution_staging (
     oct NUMERIC(12, 2),
     nov NUMERIC(12, 2),
     dec NUMERIC(12, 2)
---    total NUMERIC(12, 2) --2009-2022    
+--    total NUMERIC(12, 2) --2009-2022
 );
 
 -- Step 2: Import data into contribution_backup
