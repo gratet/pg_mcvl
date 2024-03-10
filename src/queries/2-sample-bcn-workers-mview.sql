@@ -1,4 +1,4 @@
-CREATE MATERIALIZED VIEW sample_persons_mv AS
+CREATE MATERIALIZED VIEW sample_persons AS
 WITH persons AS (
 SELECT 
     p.ipf,
@@ -76,4 +76,4 @@ FROM
     sample_persons;
 
 
-CREATE INDEX ON sample_persons_mv(ipf);
+CREATE INDEX ON sample_persons(ipf);
