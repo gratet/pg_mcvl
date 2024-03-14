@@ -110,7 +110,7 @@ END)::int AS other21
         mcvl.enrollment e
     INNER JOIN 
         sample_persons sp ON e.ipf = sp.ipf
-    WHERE e.dataset = 2021
+    WHERE e.dataset = 2019
         AND e.real_date_end_enrollment >= '2019-01-01'::timestamp 
         AND e.cc_relationship_type = '000'
 ), ranked19 AS (
@@ -207,7 +207,7 @@ END)::int AS other19
         mcvl.enrollment e
     INNER JOIN 
         sample_persons sp ON e.ipf = sp.ipf
-    WHERE e.dataset = 2021
+    WHERE e.dataset = 2013
         AND e.real_date_end_enrollment >= '2013-01-01'::timestamp 
         AND e.cc_relationship_type = '000'
 ), ranked13 AS (
@@ -304,8 +304,9 @@ END)::int AS other13
         mcvl.enrollment e
     INNER JOIN 
         sample_persons sp ON e.ipf = sp.ipf
-    WHERE e.dataset = 2021
+    WHERE e.dataset = 2009 -- So we can use the 2009 CNAE classification
         AND e.real_date_end_enrollment >= '2008-01-01'::timestamp 
+		AND e.real_date_end_enrollment <= '2008-12-31'::timestamp --TENER EN CUENTA LOS INDEFINIDOS!!!!!!
         AND e.cc_relationship_type = '000'
 ), ranked08 AS (
     SELECT 
@@ -385,7 +386,7 @@ SUM(CASE
 END)::int AS other08
 
 
-    FROM ranked21 WHERE rn = 1
+    FROM ranked08 WHERE rn = 1
     GROUP BY ipf
 ),
 final_aggregate AS (
@@ -404,10 +405,6 @@ final_aggregate AS (
 	LEFT JOIN grouped08 r08 ON s.ipf = r08.ipf
 )
 SELECT * FROM final_aggregate;
-
-
-
-
 
 
 -- After creating the materialized view, create an index on the ipf column

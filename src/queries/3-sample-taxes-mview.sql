@@ -1,8 +1,5 @@
 CREATE MATERIALIZED VIEW sample_tax AS
-WITH sample_persons AS (
-    SELECT s.* 
-    FROM sample_persons s 
-), tax21 AS (
+WITH tax21 AS (
     SELECT t.ipf, 
     	MAX(t.family_status) AS family21,
         MAX(progeny_under3) AS pro321, 
@@ -13,7 +10,7 @@ WITH sample_persons AS (
         (MAX(disabled_ancestors_33_65) + MAX(disabled_ancestors_over_65)) AS danc21,
         SUM(monetary_retribution_noil + monetary_retribution_il) AS money21
     FROM mcvl.tax_data t
-    JOIN sample_persons p ON t.ipf = p.ipf
+    INNER JOIN sample_persons p ON t.ipf = p.ipf
     WHERE t.dataset = '2021'
     GROUP BY t.ipf
 ), tax19 AS (
@@ -27,7 +24,7 @@ WITH sample_persons AS (
         (MAX(disabled_ancestors_33_65) + MAX(disabled_ancestors_over_65)) AS danc19,
         SUM(monetary_retribution_noil + monetary_retribution_il) AS money19
     FROM mcvl.tax_data t
-    JOIN sample_persons p ON t.ipf = p.ipf
+    INNER JOIN sample_persons p ON t.ipf = p.ipf
     WHERE t.dataset = '2019'
     GROUP BY t.ipf
 ), tax13 AS (
@@ -41,7 +38,7 @@ WITH sample_persons AS (
         (MAX(disabled_ancestors_33_65) + MAX(disabled_ancestors_over_65)) AS danc13,
         SUM(monetary_retribution) AS money13
     FROM mcvl.tax_data t
-    JOIN sample_persons p ON t.ipf = p.ipf
+    INNER JOIN sample_persons p ON t.ipf = p.ipf
     WHERE t.dataset = '2013'
     GROUP BY t.ipf
 ), tax08 AS (
@@ -55,7 +52,7 @@ WITH sample_persons AS (
         (MAX(disabled_ancestors_33_65) + MAX(disabled_ancestors_over_65)) AS danc08,
         SUM(monetary_retribution) AS money08
     FROM mcvl.tax_data t
-    JOIN sample_persons p ON t.ipf = p.ipf
+    INNER JOIN sample_persons p ON t.ipf = p.ipf
     WHERE t.dataset = '2008'
     GROUP BY t.ipf
 ),final_aggregate AS (
