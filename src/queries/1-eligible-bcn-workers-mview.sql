@@ -1,3 +1,5 @@
+--DROP MATERIALIZED VIEW IF EXISTS barcelona_workers_2008_2021;
+
 CREATE MATERIALIZED VIEW barcelona_workers_2008_2021 AS
 SELECT DISTINCT p.ipf
 FROM mcvl.person p

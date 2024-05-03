@@ -265,7 +265,7 @@ final_aggregate AS (
     FROM 
         sample_persons p
 	
-		LEFT JOIN bcnc21 ON p.ipf=bcnc21.ipf
+	LEFT JOIN bcnc21 ON p.ipf=bcnc21.ipf
 	LEFT JOIN bmac21 ON p.ipf=bmac21.ipf
 	LEFT JOIN provc21 ON p.ipf=provc21.ipf
 	LEFT JOIN catc21 ON p.ipf=catc21.ipf

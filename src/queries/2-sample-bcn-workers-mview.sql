@@ -1,3 +1,5 @@
+--DROP MATERIALIZED VIEW IF EXISTS sample_persons;
+
 CREATE MATERIALIZED VIEW sample_persons AS
 WITH persons AS (
 SELECT 
@@ -18,6 +20,58 @@ SELECT
     MAX(CASE WHEN p.dataset = '2019' THEN CASE WHEN p.nationality = 'N00' THEN '1' ELSE '2' END END) AS nation19s,
     MAX(CASE WHEN p.dataset = '2013' THEN CASE WHEN p.nationality = 'N00' THEN '1' ELSE '2' END END) AS nation13s,
     MAX(CASE WHEN p.dataset = '2008' THEN CASE WHEN p.nationality = 'N00' THEN '1' ELSE '2' END END) AS nation08s,
+MAX(CASE WHEN p.dataset = '2021' THEN
+    CASE 
+        WHEN p.nationality = 'N00' THEN 'Spain'
+        WHEN p.nationality IN ('N01', 'N04', 'N10', 'N11', 'N15', 'N16', 'N17', 'N19', 'N20') THEN 'EU+UK'
+        WHEN p.nationality IN ('N18', 'N21') THEN 'Others Europeans, Central Asia, Israel & Palestine'
+        WHEN p.nationality IN ('N03', 'N06', 'N07', 'N08', 'N09', 'N13', 'N22', 'N26', 'N27') THEN 'Latine America'
+        WHEN p.nationality IN ('N12', 'N23') THEN 'Marruecos & rest of Africa'
+        WHEN p.nationality IN ('N05', 'N25') THEN 'Rest of World inc.'
+        WHEN p.nationality = 'N99' THEN 'no-country stated / Spanish nationality.'
+        ELSE 'Other'
+    END
+END) AS nation21al,
+
+MAX(CASE WHEN p.dataset = '2019' THEN
+    CASE 
+        WHEN p.nationality = 'N00' THEN 'Spain'
+        WHEN p.nationality IN ('N01', 'N04', 'N10', 'N11', 'N15', 'N16', 'N17', 'N19', 'N20') THEN 'EU+UK'
+        WHEN p.nationality IN ('N18', 'N21') THEN 'Others Europeans, Central Asia, Israel & Palestine'
+        WHEN p.nationality IN ('N03', 'N06', 'N07', 'N08', 'N09', 'N13', 'N22', 'N26', 'N27') THEN 'Latine America'
+        WHEN p.nationality IN ('N12', 'N23') THEN 'Marruecos & rest of Africa'
+        WHEN p.nationality IN ('N05', 'N25') THEN 'Rest of World inc.'
+        WHEN p.nationality = 'N99' THEN 'no-country stated / Spanish nationality.'
+        ELSE 'Other'
+    END
+END) AS nation19al,
+
+MAX(CASE WHEN p.dataset = '2013' THEN
+    CASE 
+        WHEN p.nationality = 'N00' THEN 'Spain'
+        WHEN p.nationality IN ('N01', 'N04', 'N10', 'N11', 'N15', 'N16', 'N17', 'N19', 'N20') THEN 'EU+UK'
+        WHEN p.nationality IN ('N18', 'N21') THEN 'Others Europeans, Central Asia, Israel & Palestine'
+        WHEN p.nationality IN ('N03', 'N06', 'N07', 'N08', 'N09', 'N13', 'N22', 'N26', 'N27') THEN 'Latine America'
+        WHEN p.nationality IN ('N12', 'N23') THEN 'Marruecos & rest of Africa'
+        WHEN p.nationality IN ('N05', 'N25') THEN 'Rest of World inc.'
+        WHEN p.nationality = 'N99' THEN 'no-country stated / Spanish nationality.'
+        ELSE 'Other'
+    END
+END) AS nation13al,
+
+MAX(CASE WHEN p.dataset = '2008' THEN
+    CASE 
+        WHEN p.nationality = 'N00' THEN 'Spain'
+        WHEN p.nationality IN ('N01', 'N04', 'N10', 'N11', 'N15', 'N16', 'N17', 'N19', 'N20') THEN 'EU+UK'
+        WHEN p.nationality IN ('N18', 'N21') THEN 'Others Europeans, Central Asia, Israel & Palestine'
+        WHEN p.nationality IN ('N03', 'N06', 'N07', 'N08', 'N09', 'N13', 'N22', 'N26', 'N27') THEN 'Latine America'
+        WHEN p.nationality IN ('N12', 'N23') THEN 'Marruecos & rest of Africa'
+        WHEN p.nationality IN ('N05', 'N25') THEN 'Rest of World inc.'
+        WHEN p.nationality = 'N99' THEN 'no-country stated / Spanish nationality.'
+        ELSE 'Other'
+    END
+END) AS nation08al,
+
     MAX(CASE WHEN p.dataset = '2021' THEN p.birth_province END) AS bprov21,
     MAX(CASE WHEN p.dataset = '2019' THEN p.birth_province END) AS bprov19,
     MAX(CASE WHEN p.dataset = '2013' THEN p.birth_province END) AS bprov13,
