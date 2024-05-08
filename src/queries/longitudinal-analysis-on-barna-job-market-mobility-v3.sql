@@ -20,7 +20,9 @@ SELECT
     sa.bcnc13, sa.bmac13, sa.provc13, sa.catc13, sa.espc13,
     sa.bcnc08, sa.bmac08, sa.provc08, sa.catc08, sa.espc08,
 
-    se.enrollments21, se.enrollments19, se.enrollments13, se.enrollments08
+    se.enrollments21, se.enrollments19, se.enrollments13, se.enrollments08,
+    
+    ps.moneypension21, ps.moneypension19, ps.moneypension13, ps.moneypension08
 
 FROM 
     sample_persons sp
@@ -31,5 +33,7 @@ LEFT JOIN
 LEFT JOIN 
     sample_areas sa ON sp.ipf = sa.ipf
 LEFT JOIN 
-    sample_enrollments se ON sp.ipf = se.ipf;
+    sample_enrollments se ON sp.ipf = se.ipf
+LEFT JOIN 
+    pension_summary ps ON sp.ipf = ps.ipf;
 
