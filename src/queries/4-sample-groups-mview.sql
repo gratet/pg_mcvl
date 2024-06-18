@@ -51,11 +51,11 @@ SUM(CASE
     ELSE 0 
 END)::int AS temporary21,
 	
-SUM(CASE 
+/*SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('491','493','501','511','522') 
     THEN EXTRACT(DAY FROM (delimited_end - delimited_start)) + 1 * partime / 100 
     ELSE 0 
-END)::int AS transport21,
+END)::int AS transport21,*/
 
 SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('551','552','553','559','561','562','563') 
@@ -76,7 +76,7 @@ SUM(CASE
 END)::int AS entertainment21,
 	
 SUM(CASE 
-    WHEN cc_activity_cnae2009 IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 IN (--'491', '493', '501', '511', '522', 
                                   '551', '552', '553', '559', '561', '562', '563', 
                                   '771', '791', '799', '823', 
                                   '900', '910', '932') 
@@ -85,7 +85,7 @@ SUM(CASE
 END)::int AS tourism21,
 
 SUM(CASE 
-    WHEN cc_activity_cnae2009 NOT IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 NOT IN (--'491', '493', '501', '511', '522', 
                                       '551', '552', '553', '559', '561', '562', '563', 
                                       '771', '791', '799', '823', 
                                       '900', '910', '932') 
@@ -148,11 +148,11 @@ SUM(CASE
     ELSE 0 
 END)::int AS temporary19,
 	
-SUM(CASE 
+/*SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('491','493','501','511','522') 
     THEN EXTRACT(DAY FROM (delimited_end - delimited_start)) + 1 * partime / 100 
     ELSE 0 
-END)::int AS transport19,
+END)::int AS transport19,*/
 
 SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('551','552','553','559','561','562','563') 
@@ -173,7 +173,7 @@ SUM(CASE
 END)::int AS entertainment19,
 	
 SUM(CASE 
-    WHEN cc_activity_cnae2009 IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 IN (--'491', '493', '501', '511', '522', 
                                   '551', '552', '553', '559', '561', '562', '563', 
                                   '771', '791', '799', '823', 
                                   '900', '910', '932') 
@@ -182,7 +182,7 @@ SUM(CASE
 END)::int AS tourism19,
 
 SUM(CASE 
-    WHEN cc_activity_cnae2009 NOT IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 NOT IN (--'491', '493', '501', '511', '522', 
                                       '551', '552', '553', '559', '561', '562', '563', 
                                       '771', '791', '799', '823', 
                                       '900', '910', '932') 
@@ -245,11 +245,11 @@ SUM(CASE
     ELSE 0 
 END)::int AS temporary13,
 	
-SUM(CASE 
+/*SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('491','493','501','511','522') 
     THEN EXTRACT(DAY FROM (delimited_end - delimited_start)) + 1 * partime / 100 
     ELSE 0 
-END)::int AS transport13,
+END)::int AS transport13,*/
 
 SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('551','552','553','559','561','562','563') 
@@ -270,7 +270,7 @@ SUM(CASE
 END)::int AS entertainment13,
 	
 SUM(CASE 
-    WHEN cc_activity_cnae2009 IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 IN (--'491', '493', '501', '511', '522', 
                                   '551', '552', '553', '559', '561', '562', '563', 
                                   '771', '791', '799', '823', 
                                   '900', '910', '932') 
@@ -279,7 +279,7 @@ SUM(CASE
 END)::int AS tourism13,
 
 SUM(CASE 
-    WHEN cc_activity_cnae2009 NOT IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 NOT IN (--'491', '493', '501', '511', '522', 
                                       '551', '552', '553', '559', '561', '562', '563', 
                                       '771', '791', '799', '823', 
                                       '900', '910', '932') 
@@ -343,11 +343,11 @@ SUM(CASE
     ELSE 0 
 END)::int AS temporary08,
 	
-SUM(CASE 
+/*SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('491','493','501','511','522') 
     THEN EXTRACT(DAY FROM (delimited_end - delimited_start)) + 1 * partime / 100 
     ELSE 0 
-END)::int AS transport08,
+END)::int AS transport08,*/
 
 SUM(CASE 
     WHEN cc_activity_cnae2009 IN ('551','552','553','559','561','562','563') 
@@ -368,7 +368,7 @@ SUM(CASE
 END)::int AS entertainment08,
 	
 SUM(CASE 
-    WHEN cc_activity_cnae2009 IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 IN (--'491', '493', '501', '511', '522', 
                                   '551', '552', '553', '559', '561', '562', '563', 
                                   '771', '791', '799', '823', 
                                   '900', '910', '932') 
@@ -377,7 +377,7 @@ SUM(CASE
 END)::int AS tourism08,
 
 SUM(CASE 
-    WHEN cc_activity_cnae2009 NOT IN ('491', '493', '501', '511', '522', 
+    WHEN cc_activity_cnae2009 NOT IN (--'491', '493', '501', '511', '522', 
                                       '551', '552', '553', '559', '561', '562', '563', 
                                       '771', '791', '799', '823', 
                                       '900', '910', '932') 
@@ -393,10 +393,14 @@ final_aggregate AS (
     -- final_aggregate definition using JOINs on sample_persons and tax CTEs
     SELECT 
         s.ipf,
-        selfemployed21, otheremployed21, permanent21, temporary21, transport21, hostelry21, services21, entertainment21, tourism21, other21,
+        /*selfemployed21, otheremployed21, permanent21, temporary21, transport21, hostelry21, services21, entertainment21, tourism21, other21,
         selfemployed19, otheremployed19, permanent19, temporary19, transport19, hostelry19, services19, entertainment19, tourism19, other19,
-	selfemployed13, otheremployed13, permanent13, temporary13, transport13, hostelry13, services13, entertainment13, tourism13, other13,
-	selfemployed08, otheremployed08, permanent08, temporary08, transport08, hostelry08, services08, entertainment08, tourism08, other08
+		selfemployed13, otheremployed13, permanent13, temporary13, transport13, hostelry13, services13, entertainment13, tourism13, other13,
+		selfemployed08, otheremployed08, permanent08, temporary08, transport08, hostelry08, services08, entertainment08, tourism08, other08*/
+		selfemployed21, otheremployed21, permanent21, temporary21, hostelry21, services21, entertainment21, tourism21, other21,
+        selfemployed19, otheremployed19, permanent19, temporary19, hostelry19, services19, entertainment19, tourism19, other19,
+		selfemployed13, otheremployed13, permanent13, temporary13, hostelry13, services13, entertainment13, tourism13, other13,
+		selfemployed08, otheremployed08, permanent08, temporary08, hostelry08, services08, entertainment08, tourism08, other08
     FROM 
         sample_persons s
         LEFT JOIN grouped21 r21 ON s.ipf = r21.ipf
