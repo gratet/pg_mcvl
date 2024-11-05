@@ -7,16 +7,16 @@ SELECT
     st.family08, st.pro308, st.prot08, st.anc7508, st.anct08, st.dpro08, st.danc08, st.money08,
 
     sg.selfemployed21, sg.otheremployed21, sg.permanent21, sg.temporary21, 
-    sg.transport21, sg.hostelry21, sg.services21, sg.entertainment21, sg.tourism21, sg.other21,
+    sg.hostelry21, sg.services21, sg.entertainment21, sg.tourism21, sg.other21,
     sg.selfemployed19, sg.otheremployed19, sg.permanent19, sg.temporary19, 
-    sg.transport19, sg.hostelry19, sg.services19, sg.entertainment19, sg.tourism19, sg.other19,
+    sg.hostelry19, sg.services19, sg.entertainment19, sg.tourism19, sg.other19,
     sg.selfemployed13, sg.otheremployed13, sg.permanent13, sg.temporary13, 
-    sg.transport13, sg.hostelry13, sg.services13, sg.entertainment13, sg.tourism13, sg.other13,
+    sg.hostelry13, sg.services13, sg.entertainment13, sg.tourism13, sg.other13,
     sg.selfemployed08, sg.otheremployed08, sg.permanent08, sg.temporary08, 
-    sg.transport08, sg.hostelry08, sg.services08, sg.entertainment08, sg.tourism08, sg.other08,
+    sg.hostelry08, sg.services08, sg.entertainment08, sg.tourism08, sg.other08,
 
     sa.bcnc21, sa.bmac21, sa.provc21, sa.catc21, sa.espc21,
-	sa.bcnc19, sa.bmac19, sa.provc19, sa.catc19, sa.espc19,
+    sa.bcnc19, sa.bmac19, sa.provc19, sa.catc19, sa.espc19,
     sa.bcnc13, sa.bmac13, sa.provc13, sa.catc13, sa.espc13,
     sa.bcnc08, sa.bmac08, sa.provc08, sa.catc08, sa.espc08,
 
