@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "pg_mcvl"
+type: software
+license: "GPL-3.0-only"
+abstract: "A reproducible harmonisation framework for rebuilding comparable analytical views from restricted-access editions of Spain's MCVL using PostgreSQL, Docker, and edition-aware SQL workflows."
+authors:
+  - family-names: "Zaragozi"
+    given-names: "Benito"
+  - family-names: "Valente"
+    given-names: "Riccardo"
+  - family-names: "Gonzalez"
+    given-names: "Alejandro"
+  - family-names: "Russo"
+    given-names: "Paolo"
+repository-code: "https://bitbucket.org/geodigging/pg_mcvl"
+keywords:
+  - "MCVL"
+  - "administrative microdata"
+  - "reproducible research"
+  - "data harmonisation"
+  - "PostgreSQL"
+  - "Docker"
