@@ -109,7 +109,54 @@ During that first initialisation, the profile applies PostgreSQL tuning and runs
 
 It is best treated as a local-use or experimental profile for faster ingestion work.
 
-## 8. Access and inspection
+## 8. Optional spatial layer
+
+The repository includes an optional `geo` schema for disclosure-aware spatial demonstrations.
+
+Load current administrative geometry from the CNIG bulk download on the host:
+
+```bash
+python3 scripts/load_ign_admin_units.py
+```
+
+By default the script discovers the latest SHAPE download from the CNIG catalog and imports the municipal polygons from the BDLJE ZIP. You can also point it to a previously downloaded ZIP with `--zip-path`.
+
+Load annual municipal population from INE on the host:
+
+```bash
+python3 scripts/load_ine_population.py --start-year 2004
+```
+
+Build the MCVL-aware spatial units inside the container:
+
+```bash
+docker compose exec postgis bash /project/scripts/build-mcvl-geography.sh
+```
+
+Run a light validation summary:
+
+```bash
+docker compose exec postgis bash /project/scripts/validate-mcvl-geography.sh
+```
+
+Validate one MCVL edition against the codes actually observed in the data:
+
+```bash
+docker compose exec postgis bash /project/scripts/validate-mcvl-geography.sh --dataset 2021
+```
+
+Build the first Madrid-focused choropleth demo:
+
+```bash
+bash examples/madrid_metropolitan_dependence_2021/build_views.sh
+python3 examples/madrid_metropolitan_dependence_2021/build_outputs.py
+```
+
+By default the rendered outputs are written to `sandbox/example_outputs/madrid_metropolitan_dependence_2021/`.
+
+For details on the data model, disclosure rule, province-rest dissolves, and limitations around historical boundaries, see `docs/spatial-layer.md`.
+
+## 9. Access and inspection
 
 You can inspect the database with either:
 
@@ -117,7 +164,7 @@ You can inspect the database with either:
 - pgAdmin at `http://localhost:5050`;
 - any PostgreSQL client configured against the local port.
 
-## 9. Teardown and secure cleanup
+## 10. Teardown and secure cleanup
 
 To stop the services while keeping the database volume:
 

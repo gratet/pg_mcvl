@@ -54,3 +54,7 @@ sandbox/
 # Local restricted data mounts and environment overrides
 data/
 .env
+
+# Generated example outputs
+examples/**/output/
+tmp/

@@ -12,6 +12,7 @@ The current repository demonstrates this approach through implemented loaders fo
 - Master tables in schema `mcvl`, partitioned by wave/year.
 - Year-aware SQL loaders for the main MCVL modules.
 - Lookup tables and helper functions for harmonisation and cleaning.
+- An optional `geo` schema for disclosure-aware spatial units derived from official geometry and annual municipal population.
 - Indexing functions to prepare imported waves for querying.
 - Reusable SQL extractions and materialized views that demonstrate the workflow on a real case.
 
@@ -145,6 +146,17 @@ The SQL in `src/queries/` creates the following materialized views:
 
 The currently implemented Barcelona pipeline extends an earlier 2008/2013/2019 extraction developed for previously published work by adding a later benchmark year and packaging the reconstruction logic directly in the repository.
 
+## Optional spatial layer
+
+The repository also includes a separate `geo` schema for spatial demonstrators and map-ready outputs.
+
+- current municipal geometry is loaded separately from the restricted MCVL facts;
+- annual municipal population is used to decide whether a municipality remains individually identifiable or is grouped into province-rest;
+- grouped province-rest areas use the official MCVL pattern `pp000` and are built as dissolved `MULTIPOLYGON` geometries;
+- MCVL code `00000` is treated as non-mappable.
+
+The spatial layer is documented in `docs/spatial-layer.md` and is intentionally stored outside the `mcvl` yearly partitions to avoid duplicating geometry across editions. It also includes a dataset-specific validation workflow that compares expected codes with those actually observed in one MCVL edition.
+
 ## Reproducibility without redistribution
 
 In this project, reproducibility does not mean publishing restricted microdata. It means publishing the reconstruction logic needed to rebuild comparable analytical views when access is granted again.
@@ -184,5 +196,8 @@ That framing is more accurate than presenting it as an open data release or as a
 
 - `docs/reproducibility.md`: cross-platform setup, loading, rebuild, validation, and teardown workflow.
 - `docs/data-access.md`: boundaries for sharing code, outputs, and restricted inputs.
+- `docs/spatial-layer.md`: structure and loading workflow for the optional geography layer.
+- `examples/README.md`: shareable example workflows for maps and lightweight reports.
+- `examples/madrid_metropolitan_dependence_2021/`: first spatial demo, including SQL, plotting code, and report-generation logic.
 - `CITATION.cff`: citation metadata for the repository.
 - `LICENSE`: GPL-3.0 terms for code reuse and redistribution.
