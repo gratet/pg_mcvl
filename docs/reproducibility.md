@@ -154,6 +154,15 @@ python3 examples/madrid_metropolitan_dependence_2021/build_outputs.py
 
 By default the rendered outputs are written to `sandbox/example_outputs/madrid_metropolitan_dependence_2021/`.
 
+Build the Seville cross-sectional labour-profile demo:
+
+```bash
+bash examples/seville_labour_profile_2021/build_views.sh
+python3 examples/seville_labour_profile_2021/build_outputs.py
+```
+
+By default the exported outputs are written to `sandbox/example_outputs/seville_labour_profile_2021/`.
+
 For details on the data model, disclosure rule, province-rest dissolves, and limitations around historical boundaries, see `docs/spatial-layer.md`.
 
 ## 9. Access and inspection

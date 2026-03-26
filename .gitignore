@@ -58,3 +58,6 @@ data/
 # Generated example outputs
 examples/**/output/
 tmp/
+
+# Python cache
+__pycache__/

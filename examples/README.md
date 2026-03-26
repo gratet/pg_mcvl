@@ -8,9 +8,10 @@ The goal is to keep example-specific code separate from the core loading and har
 
 - `examples/madrid_metropolitan_dependence_2021/`
   - spatial choropleth example for metropolitan employment dependence on Madrid city.
+- `examples/seville_labour_profile_2021/`
+  - cross-sectional labour-market profile for Seville with compact and full tabular outputs.
 
 ## Conventions
 
-- example SQL that defines reusable analytical tables should live in `src/queries/`;
-- example folders should contain the code needed to turn those analytical outputs into maps, figures, or lightweight reports;
+- example-specific SQL, scripts, and reporting code should live inside each example folder;
 - generated outputs should be written to `sandbox/example_outputs/...` by default and are not committed.

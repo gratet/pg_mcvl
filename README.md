@@ -199,5 +199,6 @@ That framing is more accurate than presenting it as an open data release or as a
 - `docs/spatial-layer.md`: structure and loading workflow for the optional geography layer.
 - `examples/README.md`: shareable example workflows for maps and lightweight reports.
 - `examples/madrid_metropolitan_dependence_2021/`: first spatial demo, including SQL, plotting code, and report-generation logic.
+- `examples/seville_labour_profile_2021/`: cross-sectional labour-market profile example for Seville with compact and full tabular outputs.
 - `CITATION.cff`: citation metadata for the repository.
 - `LICENSE`: GPL-3.0 terms for code reuse and redistribution.
