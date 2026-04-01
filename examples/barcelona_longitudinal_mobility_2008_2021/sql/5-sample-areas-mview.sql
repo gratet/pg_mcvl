@@ -297,4 +297,3 @@ SELECT * FROM final_aggregate;
 -- After creating the materialized view, create an index on the ipf column
 CREATE INDEX ON sample_areas (ipf);
 
-

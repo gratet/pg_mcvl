@@ -71,7 +71,7 @@ The loader imports data into edition-specific schemas such as `mcvl2021` and the
 ## 5. Rebuild the Barcelona analytical pipeline
 
 ```bash
-docker compose exec postgis bash /project/scripts/build-barcelona-analysis.sh
+bash examples/barcelona_longitudinal_mobility_2008_2021/build_views.sh
 ```
 
 This recreates the materialized views in the required order and rebuilds the current Barcelona demonstrator pipeline.
@@ -79,7 +79,7 @@ This recreates the materialized views in the required order and rebuilds the cur
 ## 6. Run validation checks
 
 ```bash
-docker compose exec postgis bash /project/scripts/validate-barcelona-analysis.sh
+bash examples/barcelona_longitudinal_mobility_2008_2021/validate_outputs.sh
 ```
 
 The validation script reports:

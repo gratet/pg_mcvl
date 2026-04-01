@@ -16,4 +16,3 @@ AND e.cc_relationship_type IN ('000')
 CREATE INDEX idx_barcelona_workers_2008_2021_ipf ON barcelona_workers_2008_2021(ipf);
 
 
-

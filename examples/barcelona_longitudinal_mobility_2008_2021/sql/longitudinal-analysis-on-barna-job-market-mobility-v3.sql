@@ -36,4 +36,3 @@ LEFT JOIN
     sample_enrollments se ON sp.ipf = se.ipf
 LEFT JOIN 
     pension_summary ps ON sp.ipf = ps.ipf;
-

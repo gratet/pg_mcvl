@@ -35,11 +35,12 @@ This repository contributes on that margin. It provides a transparent implementa
 .
 |-- docker-compose.yml
 |-- docker-compose.data-load.yml
+|-- examples/        # paper-facing demonstrations and staged example pipelines
 |-- src/
 |   |-- ddl/         # master schemas and partitioned tables
 |   |-- functions/   # helper and indexing functions
 |   |-- import/      # year-specific import scripts
-|   `-- queries/     # materialized views and analysis SQL
+|   `-- template_queries/  # reusable SQL patterns derived from the examples
 |-- res/lookup/      # lookup tables used during loading/interpretation
 |-- scripts/         # helper scripts for setup, loading, rebuilds, validation
 `-- docs/            # supporting documentation and external references
@@ -122,18 +123,18 @@ The loader creates per-wave tables in schemas such as `mcvl2021`, imports stagin
 The current analytical pipeline is order-dependent, so the repository includes a helper script that recreates the views in the required sequence.
 
 ```bash
-docker compose exec postgis bash /project/scripts/build-barcelona-analysis.sh
+bash examples/barcelona_longitudinal_mobility_2008_2021/build_views.sh
 ```
 
 ### 5. Run basic validation checks
 
 ```bash
-docker compose exec postgis bash /project/scripts/validate-barcelona-analysis.sh
+bash examples/barcelona_longitudinal_mobility_2008_2021/validate_outputs.sh
 ```
 
 ## Analytical outputs currently included
 
-The SQL in `src/queries/` creates the following materialized views:
+The phased SQL in `examples/barcelona_longitudinal_mobility_2008_2021/sql/` creates the following materialized views:
 
 - `barcelona_workers_2008_2021`: eligible worker universe for the case study.
 - `sample_persons`: demographic and background variables across benchmark years.
@@ -144,7 +145,7 @@ The SQL in `src/queries/` creates the following materialized views:
 - `pension_summary`: annualized pension summaries.
 - `barna_job_market_mobility_2008_2021`: final joined analysis table.
 
-The currently implemented Barcelona pipeline extends an earlier 2008/2013/2019 extraction developed for previously published work by adding a later benchmark year and packaging the reconstruction logic directly in the repository.
+The currently implemented Barcelona pipeline extends an earlier 2008/2013/2019 extraction developed for previously published work by adding a later benchmark year and packaging the staged reconstruction logic directly in the repository.
 
 ## Optional spatial layer
 
@@ -198,6 +199,8 @@ That framing is more accurate than presenting it as an open data release or as a
 - `docs/data-access.md`: boundaries for sharing code, outputs, and restricted inputs.
 - `docs/spatial-layer.md`: structure and loading workflow for the optional geography layer.
 - `examples/README.md`: shareable example workflows for maps and lightweight reports.
+- `src/template_queries/`: reusable SQL patterns distilled from the examples.
+- `examples/barcelona_longitudinal_mobility_2008_2021/`: phased longitudinal Barcelona pipeline with staged materialized views.
 - `examples/madrid_metropolitan_dependence_2021/`: first spatial demo, including SQL, plotting code, and report-generation logic.
 - `examples/seville_labour_profile_2021/`: cross-sectional labour-market profile example for Seville with compact and full tabular outputs.
 - `CITATION.cff`: citation metadata for the repository.
