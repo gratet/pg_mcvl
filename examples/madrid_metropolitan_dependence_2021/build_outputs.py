@@ -108,41 +108,41 @@ WHERE r.dataset = 2021
 """
 
 LABEL_SPECS = {
-    "Madrid": {"xytext": None, "ha": "center", "fontsize": 9.2, "fontweight": "bold", "inline": True},
-    "San Sebastián de los Reyes": {"xytext": (-3.42, 40.79), "ha": "left"},
-    "Tres Cantos": {"xytext": (-3.72, 40.82), "ha": "center"},
-    "Colmenar Viejo": {"xytext": (-4.03, 40.83), "ha": "right"},
-    "Collado Villalba": {"xytext": (-4.22, 40.71), "ha": "right"},
-    "Alcalá de Henares": {"xytext": (-3.15, 40.60), "ha": "left"},
-    "Torrejón de Ardoz": {"xytext": (-3.14, 40.49), "ha": "left"},
-    "Rivas-Vaciamadrid": {"xytext": (-3.18, 40.28), "ha": "left"},
-    "Arganda del Rey": {"xytext": (-3.20, 40.17), "ha": "left"},
-    "Coslada": {"xytext": (-3.22, 40.38), "ha": "left"},
-    "Alcobendas": {"xytext": (-3.42, 40.72), "ha": "left"},
-    "Las Rozas de Madrid": {"xytext": (-4.21, 40.60), "ha": "right"},
-    "Majadahonda": {"xytext": (-4.21, 40.53), "ha": "right"},
-    "Pozuelo de Alarcón": {"xytext": (-4.21, 40.46), "ha": "right"},
-    "Boadilla del Monte": {"xytext": (-4.21, 40.39), "ha": "right"},
-    "Alcorcón": {"xytext": (-4.21, 40.33), "ha": "right"},
-    "Móstoles": {"xytext": (-4.21, 40.27), "ha": "right"},
-    "Fuenlabrada": {"xytext": (-4.21, 40.20), "ha": "right"},
-    "Leganés": {"xytext": (-3.92, 40.10), "ha": "center"},
-    "Getafe": {"xytext": (-3.69, 40.07), "ha": "center"},
-    "Parla": {"xytext": (-3.99, 40.12), "ha": "right"},
-    "Pinto": {"xytext": (-3.56, 40.12), "ha": "left"},
-    "Valdemoro": {"xytext": (-3.54, 40.06), "ha": "left"},
-    "Aranjuez": {"xytext": (-3.43, 39.99), "ha": "left"},
+    "Madrid": {"xytext": None, "ha": "center", "fontsize": 11.6, "fontweight": "bold", "inline": True},
+    "San Sebastián de los Reyes": {"xytext": (-3.34, 40.79), "ha": "left"},
+    "Tres Cantos": {"xytext": (-3.68, 40.84), "ha": "center"},
+    "Colmenar Viejo": {"xytext": (-4.06, 40.85), "ha": "right"},
+    "Collado Villalba": {"xytext": (-4.28, 40.71), "ha": "right"},
+    "Alcalá de Henares": {"xytext": (-3.07, 40.60), "ha": "left"},
+    "Torrejón de Ardoz": {"xytext": (-3.07, 40.50), "ha": "left"},
+    "Rivas-Vaciamadrid": {"xytext": (-3.09, 40.30), "ha": "left"},
+    "Arganda del Rey": {"xytext": (-3.10, 40.20), "ha": "left"},
+    "Coslada": {"xytext": (-3.07, 40.40), "ha": "left"},
+    "Alcobendas": {"xytext": (-3.34, 40.72), "ha": "left"},
+    "Las Rozas de Madrid": {"xytext": (-4.28, 40.60), "ha": "right"},
+    "Majadahonda": {"xytext": (-4.28, 40.54), "ha": "right"},
+    "Pozuelo de Alarcón": {"xytext": (-4.28, 40.47), "ha": "right"},
+    "Boadilla del Monte": {"xytext": (-4.28, 40.40), "ha": "right"},
+    "Alcorcón": {"xytext": (-4.28, 40.33), "ha": "right"},
+    "Móstoles": {"xytext": (-4.28, 40.26), "ha": "right"},
+    "Fuenlabrada": {"xytext": (-4.28, 40.19), "ha": "right"},
+    "Leganés": {"xytext": (-4.03, 40.11), "ha": "right"},
+    "Getafe": {"xytext": (-3.70, 40.06), "ha": "center"},
+    "Parla": {"xytext": (-4.10, 40.12), "ha": "right"},
+    "Pinto": {"xytext": (-3.49, 40.12), "ha": "left"},
+    "Valdemoro": {"xytext": (-3.42, 40.05), "ha": "left"},
+    "Aranjuez": {"xytext": (-3.31, 39.98), "ha": "left"},
     "Resto de Madrid": {
-        "xytext": (-3.88, 40.98),
+        "xytext": (-3.86, 41.00),
         "ha": "center",
         "text": "Grouped municipalities under\n40,000 inhabitants\n(MCVL 28000)",
-        "fontsize": 7.0,
+        "fontsize": 9.2,
     },
 }
 
 POPULATION_LABEL_SPECS = {
     "Madrid": {"xytext": None, "ha": "center", "text": "Madrid\n3.28M", "inline": True},
-    "Resto de Madrid": {"xytext": (-3.92, 40.90), "ha": "center", "text": "Grouped municipalities under\n40,000 inhabitants\n0.95M", "fontsize": 7.0},
+    "Resto de Madrid": {"xytext": (-3.90, 40.91), "ha": "center", "text": "Grouped municipalities under\n40,000 inhabitants\n0.95M", "fontsize": 9.2},
 }
 
 DEPENDENCE_BINS = [0.35, 0.45, 0.50, 0.55, 0.60, 0.761]
@@ -409,8 +409,8 @@ def build_discrete_legend(ax, bins, colors, title, as_percent=False, anchor=(0.0
         frameon=True,
         facecolor="white",
         edgecolor="#cccccc",
-        fontsize=7.6,
-        title_fontsize=8.2,
+        fontsize=9.8,
+        title_fontsize=10.4,
         handleheight=1.2,
         handlelength=1.8,
         borderpad=0.6,
@@ -457,9 +457,9 @@ def draw_choropleth(ax, df, value_column, bins, colors, title, subtitle, nuclei_
 
     ax.set_facecolor("#f7f4ec")
     if title:
-        ax.text(0.0, 1.045, title, transform=ax.transAxes, fontsize=11.5, fontweight="bold", ha="left", va="bottom")
+        ax.text(0.0, 1.045, title, transform=ax.transAxes, fontsize=12.8, fontweight="bold", ha="left", va="bottom")
     if subtitle:
-        ax.text(0.0, 1.005, subtitle, transform=ax.transAxes, fontsize=8.3, color="#4a4a4a", ha="left", va="bottom")
+        ax.text(0.0, 1.005, subtitle, transform=ax.transAxes, fontsize=9.0, color="#4a4a4a", ha="left", va="bottom")
     ax.axis("off")
 
 
@@ -470,9 +470,9 @@ def draw_aggregated_internal_boundaries(ax, aggregated_df):
                 row["path"],
                 facecolor="none",
                 edgecolor="#111111",
-                linewidth=0.12,
-                hatch="...",
-                alpha=0.14,
+                linewidth=0.22,
+                hatch="oo",
+                alpha=0.26,
                 zorder=4.5,
             )
         )
@@ -492,36 +492,28 @@ def add_labels(ax, df):
                 float(item["label_x"]),
                 float(item["label_y"]),
                 inline_text,
-                fontsize=spec.get("fontsize", 7.4),
+                fontsize=spec.get("fontsize", 9.6),
                 fontweight=spec.get("fontweight", "normal"),
                 color="#202020",
                 ha=spec.get("ha", "center"),
                 va="center",
-                bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.88},
+                bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.90},
                 zorder=5,
             )
             continue
         label_text = spec.get("text", label)
-        if label == "Resto de Madrid":
-            grouped_count = int(item.get("grouped_municipality_count", 0))
-            grouped_population_pct = float(item.get("grouped_population_pct", 0.0))
-            label_text = (
-                "Grouped municipalities under\n"
-                "40,000 inhabitants\n"
-                f"{grouped_count} municipalities | {grouped_population_pct:.1f}% of province"
-            )
         ax.annotate(
             label_text,
             xy=(float(item["label_x"]), float(item["label_y"])),
             xytext=spec["xytext"],
             textcoords="data",
-            fontsize=spec.get("fontsize", 7.4),
+            fontsize=spec.get("fontsize", 9.6),
             fontweight=spec.get("fontweight", "normal"),
             color="#202020",
             ha=spec.get("ha", "center"),
             va="center",
-            bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.88},
-            arrowprops={"arrowstyle": "-", "color": "#5d5d5d", "lw": 0.7, "shrinkA": 2, "shrinkB": 2},
+            bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.90},
+            arrowprops={"arrowstyle": "-", "color": "#5d5d5d", "lw": 0.9, "shrinkA": 2, "shrinkB": 2},
             zorder=5,
         )
 
@@ -540,37 +532,28 @@ def add_population_labels(ax, df, province_total):
                 float(item["label_x"]),
                 float(item["label_y"]),
                 inline_text,
-                fontsize=8.2 if label == "Madrid" else 7.4,
+                fontsize=10.8 if label == "Madrid" else 9.4,
                 fontweight="bold" if label == "Madrid" else "normal",
                 color="#202020",
                 ha=spec.get("ha", "center"),
                 va="center",
-                bbox={"boxstyle": "round,pad=0.18", "facecolor": "white", "edgecolor": "none", "alpha": 0.88},
+                bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.90},
                 zorder=5,
             )
             continue
         label_text = spec.get("text", label)
-        if label == "Resto de Madrid":
-            grouped_count = int(item.get("grouped_municipality_count", 0))
-            grouped_population_pct = float(item.get("grouped_population_pct", 0.0))
-            grouped_population = float(item.get("reference_population", 0.0)) / 1000000
-            label_text = (
-                "Grouped municipalities under\n"
-                "40,000 inhabitants\n"
-                f"{grouped_count} municipalities | {grouped_population:.2f}M ({grouped_population_pct:.1f}%)"
-            )
         ax.annotate(
             label_text,
             xy=(float(item["label_x"]), float(item["label_y"])),
             xytext=spec["xytext"],
             textcoords="data",
-            fontsize=8.2 if label == "Madrid" else 7.4,
+            fontsize=10.8 if label == "Madrid" else 9.4,
             fontweight="bold" if label == "Madrid" else "normal",
             color="#202020",
             ha=spec.get("ha", "center"),
             va="center",
-            bbox={"boxstyle": "round,pad=0.18", "facecolor": "white", "edgecolor": "none", "alpha": 0.88},
-            arrowprops={"arrowstyle": "-", "color": "#5d5d5d", "lw": 0.7, "shrinkA": 2, "shrinkB": 2},
+            bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.90},
+            arrowprops={"arrowstyle": "-", "color": "#5d5d5d", "lw": 0.9, "shrinkA": 2, "shrinkB": 2},
             zorder=5,
         )
 
@@ -579,14 +562,14 @@ def add_scale_bar(ax, start_x, start_y, length_km=50, segment_km=25):
     total_deg = length_km / km_per_degree_lon
     segment_deg = segment_km / km_per_degree_lon
 
-    ax.plot([start_x, start_x + total_deg], [start_y, start_y], color="#222222", lw=1.1, zorder=6)
+    ax.plot([start_x, start_x + total_deg], [start_y, start_y], color="#222222", lw=1.35, zorder=6)
     for idx in range(3):
         x = start_x + idx * segment_deg
-        ax.plot([x, x], [start_y - 0.01, start_y + 0.01], color="#222222", lw=1.0, zorder=6)
+        ax.plot([x, x], [start_y - 0.012, start_y + 0.012], color="#222222", lw=1.15, zorder=6)
 
-    ax.text(start_x, start_y - 0.025, "0", fontsize=6.8, ha="center", va="top", color="#222222")
-    ax.text(start_x + segment_deg, start_y - 0.025, f"{segment_km}", fontsize=6.8, ha="center", va="top", color="#222222")
-    ax.text(start_x + total_deg, start_y - 0.025, f"{length_km} km", fontsize=6.8, ha="center", va="top", color="#222222")
+    ax.text(start_x, start_y - 0.028, "0", fontsize=8.8, ha="center", va="top", color="#222222")
+    ax.text(start_x + segment_deg, start_y - 0.028, f"{segment_km}", fontsize=8.8, ha="center", va="top", color="#222222")
+    ax.text(start_x + total_deg, start_y - 0.028, f"{length_km} km", fontsize=8.8, ha="center", va="top", color="#222222")
 
 
 def add_north_arrow(ax, x=0.97, y=0.07):
@@ -598,16 +581,16 @@ def add_north_arrow(ax, x=0.97, y=0.07):
         textcoords="axes fraction",
         ha="center",
         va="center",
-        fontsize=8.2,
+        fontsize=11.0,
         fontweight="bold",
-        arrowprops={"arrowstyle": "-|>", "lw": 1.0, "color": "#222222"},
+        arrowprops={"arrowstyle": "-|>", "lw": 1.2, "color": "#222222"},
         color="#222222",
         zorder=7,
     )
 
 
-def draw_spain_context(fig, context_df, country_df):
-    ax = fig.add_axes([0.44, 0.71, 0.19, 0.17])
+def draw_spain_context(parent_ax, context_df, country_df):
+    ax = parent_ax.inset_axes([0.03, 0.73, 0.18, 0.18])
     ax.set_facecolor("#e7f0f5")
 
     country_outlines = []
@@ -675,14 +658,14 @@ def draw_spain_context(fig, context_df, country_df):
             )
         )
 
-    ax.text(-4.9, 38.9, "Spain", fontsize=5.5, color="#5a5a5a")
-    ax.text(-8.7, 39.4, "Portugal", fontsize=4.8, color="#5a5a5a", rotation=78)
-    ax.text(0.6, 46.0, "France", fontsize=4.9, color="#5a5a5a")
-    ax.text(6.0, 43.8, "Italy", fontsize=4.8, color="#5a5a5a")
-    ax.text(-6.3, 34.4, "Morocco", fontsize=4.8, color="#5a5a5a")
-    ax.text(-3.6, 33.8, "Algeria", fontsize=4.8, color="#5a5a5a")
-    ax.text(-10.8, 39.0, "ATLANTIC OCEAN", fontsize=4.8, color="#6a7d8f", rotation=84)
-    ax.text(1.5, 38.3, "MEDITERRANEAN", fontsize=4.8, color="#6a7d8f", rotation=8)
+    ax.text(-4.9, 38.9, "Spain", fontsize=6.2, color="#5a5a5a")
+    ax.text(-8.7, 39.4, "Portugal", fontsize=5.4, color="#5a5a5a", rotation=78)
+    ax.text(0.6, 46.0, "France", fontsize=5.5, color="#5a5a5a")
+    ax.text(6.0, 43.8, "Italy", fontsize=5.4, color="#5a5a5a")
+    ax.text(-6.3, 34.4, "Morocco", fontsize=5.4, color="#5a5a5a")
+    ax.text(-3.6, 33.8, "Algeria", fontsize=5.4, color="#5a5a5a")
+    ax.text(-10.8, 39.0, "ATLANTIC OCEAN", fontsize=5.4, color="#6a7d8f", rotation=84)
+    ax.text(1.5, 38.3, "MEDITERRANEAN", fontsize=5.4, color="#6a7d8f", rotation=8)
     return ax
 
 
@@ -779,10 +762,10 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
     population_df["grouped_municipality_count"] = grouped_count
     population_df["grouped_population_pct"] = grouped_population_pct
 
-    fig = plt.figure(figsize=(13.2, 7.3), dpi=220)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.08], left=0.05, right=0.96, top=0.91, bottom=0.22, wspace=0.08)
+    fig = plt.figure(figsize=(9.2, 12.6), dpi=220)
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.08], left=0.06, right=0.97, top=0.97, bottom=0.07, hspace=0.16)
     ax_pop = fig.add_subplot(gs[0, 0])
-    ax_dep = fig.add_subplot(gs[0, 1])
+    ax_dep = fig.add_subplot(gs[1, 0])
 
     fig.patch.set_facecolor("white")
 
@@ -814,19 +797,8 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
     )
     draw_aggregated_internal_boundaries(ax_dep, aggregated_df)
 
-    ax_pop.text(0.00, 1.01, "A", transform=ax_pop.transAxes, fontsize=14, fontweight="bold", ha="left", va="top")
-    ax_dep.text(0.00, 1.01, "B", transform=ax_dep.transAxes, fontsize=14, fontweight="bold", ha="left", va="top")
-    ax_pop.text(
-        0.11,
-        0.992,
-        f"Province total: {population_df['reference_population'].sum()/1000000:.2f}M",
-        transform=ax_pop.transAxes,
-        fontsize=8.6,
-        fontweight="bold",
-        ha="left",
-        va="top",
-    )
-
+    ax_pop.text(0.00, 1.01, "A", transform=ax_pop.transAxes, fontsize=16.5, fontweight="bold", ha="left", va="top")
+    ax_dep.text(0.00, 1.01, "B", transform=ax_dep.transAxes, fontsize=16.5, fontweight="bold", ha="left", va="top")
     add_population_labels(ax_pop, population_df, population_df["reference_population"].sum())
     add_labels(ax_dep, dependence_df)
 
@@ -840,25 +812,26 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
             combined_bounds[3] = max(combined_bounds[3], ext.ymax)
 
     minx, miny, maxx, maxy = combined_bounds
-    padx = (maxx - minx) * 0.06
-    pady = (maxy - miny) * 0.06
+    padx = (maxx - minx) * 0.035
+    pady = (maxy - miny) * 0.04
     for ax in (ax_pop, ax_dep):
         ax.set_xlim(minx - padx, maxx + padx)
         ax.set_ylim(miny - pady, maxy + pady)
         ax.set_aspect("equal")
 
-    scale_y = miny - pady * 0.68
+    scale_y = miny - pady * 0.42
     scale_center_x = (minx + maxx) / 2
     km_per_degree_lon = 111.32 * math.cos(math.radians(40.45))
     total_deg = 50 / km_per_degree_lon
     add_scale_bar(ax_pop, scale_center_x - total_deg / 2, scale_y)
-    add_north_arrow(ax_dep, x=0.945, y=0.80)
+    add_scale_bar(ax_dep, scale_center_x - total_deg / 2, scale_y)
+    add_north_arrow(ax_dep, x=0.955, y=0.83)
 
     grouped_handle = Patch(
         facecolor="white",
         edgecolor="#111111",
-        hatch="...",
-        linewidth=0.18,
+        hatch="oo",
+        linewidth=0.30,
         label="Grouped municipalities",
     )
 
@@ -868,7 +841,7 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
         POPULATION_COLORS,
         "Reference population",
         as_percent=False,
-        anchor=(0.0, -0.09),
+        anchor=(0.01, 0.02),
         extra_handles=[grouped_handle],
     )
     build_discrete_legend(
@@ -877,36 +850,16 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
         DEPENDENCE_COLORS,
         "Employment dependence",
         as_percent=True,
-        anchor=(0.79, -0.09),
+        anchor=(0.01, 0.02),
         extra_handles=[grouped_handle],
     )
 
-    ax_dep.text(
-        0.43,
-        -0.055,
-        "Work dependence:\nshare of employed residents with at least one\nemployment spell in Madrid city (28079).",
-        transform=ax_dep.transAxes,
-        fontsize=7.2,
-        color="#444444",
-        ha="left",
-        va="bottom",
-    )
-
-    draw_spain_context(fig, context_df, country_df)
-
-    fig.text(
-        0.05,
-        0.03,
-        "Sources: MCVL 2021; CNIG BDLJE municipal boundaries; INE municipal population 2022; grey circles mark major municipal population nuclei; MCVL code 28000 groups municipalities under 40,000 inhabitants.",
-        fontsize=7.8,
-        color="#555555",
-        ha="left",
-    )
+    draw_spain_context(ax_dep, context_df, country_df)
 
     png_path = output_dir / f"{OUTPUT_STEM}.png"
     pdf_path = output_dir / f"{OUTPUT_STEM}.pdf"
-    fig.savefig(png_path, bbox_inches="tight")
-    fig.savefig(pdf_path, bbox_inches="tight")
+    fig.savefig(png_path, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
     return png_path, pdf_path
 
