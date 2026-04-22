@@ -2,7 +2,6 @@
 import argparse
 import math
 import os
-import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -148,6 +147,11 @@ def build_faceted_plot(profile_df, diagnostics_df, cohort_df, output_dir):
         "Secondary": "#4aa0c8",
         "Tertiary": "#2b5a9a",
     }
+    sector_labels = {
+        "Hospitality and food services": "Hospitality and\nfood services",
+        "Industry and construction": "Industry and\nconstruction",
+        "Public and welfare services": "Public and welfare\nservices",
+    }
 
     metrics = [
         ("workforce_count", "Workers (thousands)", lambda s: s / 1000.0),
@@ -156,7 +160,7 @@ def build_faceted_plot(profile_df, diagnostics_df, cohort_df, output_dir):
         ("median_earnings_proxy", "Median earnings proxy (EUR thousands)", lambda s: s / 1000.0),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.6, 7.4), dpi=220, sharey=True)
+    fig, axes = plt.subplots(2, 2, figsize=(11.6, 8.0), dpi=220, sharey=True)
     fig.patch.set_facecolor("white")
     axes = axes.flatten()
 
@@ -191,13 +195,13 @@ def build_faceted_plot(profile_df, diagnostics_df, cohort_df, output_dir):
             subset = subset[subset["sector_group"].isin(y_positions)]
             xs = transform(subset[metric])
             ys = subset["sector_group"].map(y_positions)
-            ax.scatter(xs, ys, s=44, color=colors[education], edgecolors="white", linewidths=0.5, label=education, zorder=3)
+            ax.scatter(xs, ys, s=48, color=colors[education], edgecolors="white", linewidths=0.5, label=education, zorder=3)
 
-        ax.set_title(title, fontsize=10.2, loc="left")
-        ax.tick_params(axis="x", labelsize=8)
+        ax.set_title(title, fontsize=11.8, loc="left")
+        ax.tick_params(axis="x", labelsize=9.6)
         if ax_idx % 2 == 0:
             ax.set_yticks(list(y_positions.values()))
-            ax.set_yticklabels(list(y_positions.keys()), fontsize=8.4)
+            ax.set_yticklabels([sector_labels.get(label, label) for label in y_positions.keys()], fontsize=10.0)
         else:
             ax.set_yticks(list(y_positions.values()))
             ax.tick_params(axis="y", left=False, labelleft=False)
@@ -210,37 +214,19 @@ def build_faceted_plot(profile_df, diagnostics_df, cohort_df, output_dir):
         handles=handles,
         title="Education group",
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.055),
+        bbox_to_anchor=(0.5, 0.045),
         ncol=3,
         frameon=False,
-        fontsize=9,
-        title_fontsize=9.5,
+        fontsize=10.0,
+        title_fontsize=10.2,
     )
 
-    cohort_size = int(cohort_df.iloc[0]["workers"]) if not cohort_df.empty else 0
-    immigrant_share = float(diagnostics_df.iloc[0]["immigrant_background_share"]) if not diagnostics_df.empty else 0.0
-    note_text = textwrap.fill(
-        "Sample: MCVL 2021 workers with at least one Social Security affiliation spell in Seville municipality "
-        f"(41091), n = {cohort_size:,}. Source: MCVL 2021; earnings proxy from linked tax records. "
-        f"Immigrant background = foreign birth country and/or non-Spanish nationality ({immigrant_share:.1%} of cohort). "
-        "Unknown-or-missing education groups and cells with N < 100 are omitted from the plot.",
-        width=125,
-    )
-    fig.text(
-        0.05,
-        0.006,
-        note_text,
-        fontsize=8.0,
-        color="#444444",
-        ha="left",
-        va="bottom",
-    )
-    fig.tight_layout(rect=[0.03, 0.14, 0.99, 0.98])
+    fig.tight_layout(rect=[0.03, 0.10, 0.99, 0.98])
 
     png_path = output_dir / f"{OUTPUT_STEM}_facets.png"
     pdf_path = output_dir / f"{OUTPUT_STEM}_facets.pdf"
-    fig.savefig(png_path)
-    fig.savefig(pdf_path)
+    fig.savefig(png_path, bbox_inches="tight")
+    fig.savefig(pdf_path, bbox_inches="tight")
     plt.close(fig)
     return png_path, pdf_path
 
