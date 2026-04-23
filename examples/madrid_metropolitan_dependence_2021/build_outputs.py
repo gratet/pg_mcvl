@@ -590,7 +590,7 @@ def add_north_arrow(ax, x=0.97, y=0.07):
 
 
 def draw_spain_context(parent_ax, context_df, country_df):
-    ax = parent_ax.inset_axes([0.03, 0.73, 0.18, 0.18])
+    ax = parent_ax.inset_axes([0.72, 0.68, 0.25, 0.25])
     ax.set_facecolor("#e7f0f5")
 
     country_outlines = []
@@ -825,7 +825,7 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
     total_deg = 50 / km_per_degree_lon
     add_scale_bar(ax_pop, scale_center_x - total_deg / 2, scale_y)
     add_scale_bar(ax_dep, scale_center_x - total_deg / 2, scale_y)
-    add_north_arrow(ax_dep, x=0.955, y=0.83)
+    add_north_arrow(ax_dep, x=0.955, y=0.53)
 
     grouped_handle = Patch(
         facecolor="white",
