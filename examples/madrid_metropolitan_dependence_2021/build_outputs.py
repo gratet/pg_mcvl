@@ -762,8 +762,8 @@ def render_figure(dependence_df, population_df, context_df, country_df, nuclei_d
     population_df["grouped_municipality_count"] = grouped_count
     population_df["grouped_population_pct"] = grouped_population_pct
 
-    fig = plt.figure(figsize=(9.2, 12.6), dpi=220)
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.08], left=0.06, right=0.97, top=0.97, bottom=0.07, hspace=0.16)
+    fig = plt.figure(figsize=(9.2, 12.9), dpi=220)
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.0], left=0.06, right=0.97, top=0.97, bottom=0.07, hspace=0.18)
     ax_pop = fig.add_subplot(gs[0, 0])
     ax_dep = fig.add_subplot(gs[1, 0])
 
