@@ -10,6 +10,7 @@ DO $$
 DECLARE
   missing_person int[];
   missing_enrollment int[];
+  missing_enrollment_for_groups int[];
   missing_tax int[];
 BEGIN
   IF to_regclass('mcvl.person') IS NULL THEN
@@ -45,6 +46,17 @@ BEGIN
 
   IF missing_enrollment IS NOT NULL THEN
     RAISE EXCEPTION 'Barcelona pipeline requires mcvl.enrollment datasets 2008, 2013, 2019, 2021; missing %', missing_enrollment;
+  END IF;
+
+  SELECT array_agg(req ORDER BY req)
+  INTO missing_enrollment_for_groups
+  FROM unnest(ARRAY[2009]) AS req
+  WHERE NOT EXISTS (
+    SELECT 1 FROM mcvl.enrollment e WHERE e.dataset = req LIMIT 1
+  );
+
+  IF missing_enrollment_for_groups IS NOT NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline currently derives 2008 sector groupings from mcvl.enrollment dataset 2009; missing %', missing_enrollment_for_groups;
   END IF;
 
   SELECT array_agg(req ORDER BY req)
