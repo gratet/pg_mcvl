@@ -6,6 +6,62 @@ DB_NAME="${POSTGRES_DB:-mcvl}"
 DB_USER="${POSTGRES_USER:-user}"
 
 docker compose --project-directory "$ROOT_DIR" exec -T postgis psql -v ON_ERROR_STOP=1 -U "$DB_USER" -d "$DB_NAME" <<'SQL'
+DO $$
+DECLARE
+  missing_person int[];
+  missing_enrollment int[];
+  missing_tax int[];
+BEGIN
+  IF to_regclass('mcvl.person') IS NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires table mcvl.person';
+  END IF;
+  IF to_regclass('mcvl.enrollment') IS NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires table mcvl.enrollment';
+  END IF;
+  IF to_regclass('mcvl.tax_data') IS NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires table mcvl.tax_data';
+  END IF;
+  IF to_regclass('mcvl.pension') IS NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires table mcvl.pension';
+  END IF;
+
+  SELECT array_agg(req ORDER BY req)
+  INTO missing_person
+  FROM unnest(ARRAY[2008, 2013, 2019, 2021]) AS req
+  WHERE NOT EXISTS (
+    SELECT 1 FROM mcvl.person p WHERE p.dataset = req LIMIT 1
+  );
+
+  IF missing_person IS NOT NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires mcvl.person datasets 2008, 2013, 2019, 2021; missing %', missing_person;
+  END IF;
+
+  SELECT array_agg(req ORDER BY req)
+  INTO missing_enrollment
+  FROM unnest(ARRAY[2008, 2013, 2019, 2021]) AS req
+  WHERE NOT EXISTS (
+    SELECT 1 FROM mcvl.enrollment e WHERE e.dataset = req LIMIT 1
+  );
+
+  IF missing_enrollment IS NOT NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires mcvl.enrollment datasets 2008, 2013, 2019, 2021; missing %', missing_enrollment;
+  END IF;
+
+  SELECT array_agg(req ORDER BY req)
+  INTO missing_tax
+  FROM unnest(ARRAY[2008, 2013, 2019, 2021]) AS req
+  WHERE NOT EXISTS (
+    SELECT 1 FROM mcvl.tax_data t WHERE t.dataset = req LIMIT 1
+  );
+
+  IF missing_tax IS NOT NULL THEN
+    RAISE EXCEPTION 'Barcelona pipeline requires mcvl.tax_data datasets 2008, 2013, 2019, 2021; missing %', missing_tax;
+  END IF;
+END
+$$;
+SQL
+
+docker compose --project-directory "$ROOT_DIR" exec -T postgis psql -v ON_ERROR_STOP=1 -U "$DB_USER" -d "$DB_NAME" <<'SQL'
 DROP MATERIALIZED VIEW IF EXISTS barna_job_market_mobility_2008_2021;
 DROP MATERIALIZED VIEW IF EXISTS pension_summary;
 DROP MATERIALIZED VIEW IF EXISTS sample_enrollments;
