@@ -40,3 +40,5 @@ bash examples/barcelona_longitudinal_mobility_2008_2021/validate_outputs.sh
 ## Relation to the paper
 
 This example should be described as the repository version of the phased longitudinal extraction logic, not as a reusable template for all MCVL studies.
+
+It should also not be described as a row-for-row reproduction of the published Barcelona modelling sample. The current repository pipeline is a broader demonstrator derived from that earlier extraction logic and extended with a later benchmark year.
