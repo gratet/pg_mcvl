@@ -68,7 +68,7 @@ WITH persons AS(
 		(disabled_ancestors_33_65+disabled_ancestors_over_65) AS danc19,--calc
 		(sum(monetary_retribution_noil)+sum(monetary_retribution_il)) AS money19
 	FROM sample_persons p
-		LEFT JOIN tax_data t ON p.ipf = t.ipf -- TODO: GET MAX money
+		LEFT JOIN tax_data t ON p.ipf = t.ipf -- Historical note: GET MAX money
 	GROUP BY t.ipf
 ), tax13 AS(
 	SELECT DISTINCT t.ipf, t.family_status AS family13,
@@ -96,7 +96,7 @@ WITH persons AS(
 	GROUP BY t.ipf
 ), delimited19 AS(
 	SELECT ipf, contribution_regime, cc_activity_cnae2009,job_contract_type,cc_address,
-		CASE WHEN part_time_coefficient = 0 THEN 100.0 ELSE part_time_coefficient END AS partime, -- TODO: change this in DDL?
+		CASE WHEN part_time_coefficient = 0 THEN 100.0 ELSE part_time_coefficient END AS partime, -- Historical note: change this in DDL?
 		CASE 
 			WHEN real_date_start_enrollment <= '2019-01-01 00:00:00.000' THEN '2019-01-01 00:00:00.000'
 		ELSE real_date_start_enrollment
@@ -107,7 +107,7 @@ WITH persons AS(
 		END AS delimited_end
 	FROM enrollment	
 	WHERE real_date_end_enrollment >= '2019-01-01 00:00:00.000' AND cc_relationship_type == '000' --Descartamos las altas por desempleo, programas de formación, etc
-		--AND contribution_regime <= '0150' -- TODO: Filtrado por grupo de cotización?
+		--AND contribution_regime <= '0150' -- Historical note: Filtrado por grupo de cotización?
 ) ,ranked19 AS(--Select those contracts with longer duration.
 	SELECT *, max(CAST((julianday(delimited_end) - julianday(delimited_start))+1 * partime/100 AS INTEGER)) AS top1
 	FROM delimited19
@@ -161,7 +161,7 @@ WITH persons AS(
 	GROUP BY ipf
 ), delimited13 AS(
 	SELECT ipf, contribution_regime, cc_activity_cnae2009,job_contract_type,cc_address,
-		CASE WHEN part_time_coefficient = 0 THEN 100.0 ELSE part_time_coefficient END AS partime, -- TODO: change this in DDL?
+		CASE WHEN part_time_coefficient = 0 THEN 100.0 ELSE part_time_coefficient END AS partime, -- Historical note: change this in DDL?
 		CASE 
 			WHEN real_date_start_enrollment <= '2013-01-01 00:00:00.000' THEN '2013-01-01 00:00:00.000'
 		ELSE real_date_start_enrollment
@@ -174,7 +174,7 @@ WITH persons AS(
 	WHERE real_date_end_enrollment >= '2013-01-01 00:00:00.000' 
 		AND real_date_start_enrollment NOT BETWEEN '2013-12-31 00:00:00.000' AND '2099-12-31 00:00:00.000' 
 		AND cc_relationship_type == '000' --Descartamos las altas por desempleo, programas de formación, etc
-		--AND contribution_regime <= '0150' -- TODO: Filtrado por grupo de cotización?
+		--AND contribution_regime <= '0150' -- Historical note: Filtrado por grupo de cotización?
 ), ranked13 AS(
 	SELECT *, max(CAST((julianday(delimited_end) - julianday(delimited_start))+1 * partime/100 AS INTEGER)) AS top1
 	FROM delimited13
@@ -228,7 +228,7 @@ WITH persons AS(
 	GROUP BY ipf
 ), delimited08 AS(
 	SELECT ipf, contribution_regime, cc_activity_cnae2009,job_contract_type,cc_address,
-		CASE WHEN part_time_coefficient = 0 THEN 100.0 ELSE part_time_coefficient END AS partime, -- TODO: change this in DDL?
+		CASE WHEN part_time_coefficient = 0 THEN 100.0 ELSE part_time_coefficient END AS partime, -- Historical note: change this in DDL?
 		CASE 
 			WHEN real_date_start_enrollment <= '2008-01-01 00:00:00.000' THEN '2008-01-01 00:00:00.000'
 		ELSE real_date_start_enrollment
@@ -241,7 +241,7 @@ WITH persons AS(
 	WHERE real_date_end_enrollment >= '2008-01-01 00:00:00.000' 
 		AND real_date_start_enrollment NOT BETWEEN '2008-12-31 00:00:00.000' AND '2099-12-31 00:00:00.000' 
 		AND cc_relationship_type == '000' --Descartamos las altas por desempleo, programas de formación, etc
-		--AND contribution_regime <= '0150' -- TODO: Filtrado por grupo de cotización?
+		--AND contribution_regime <= '0150' -- Historical note: Filtrado por grupo de cotización?
 ), ranked08 AS(
 	SELECT *, max(CAST((julianday(delimited_end) - julianday(delimited_start))+1 * partime/100 AS INTEGER)) AS top1
 	FROM delimited08

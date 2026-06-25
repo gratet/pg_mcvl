@@ -15,7 +15,7 @@ RETURNS DATE AS $$
   - '19511504' interpreted as '1951-01-01' (invalid day)
   - '19890230' interpreted as '1989-01-01' (February 30th doesn't exist)
   
-  TODO: need to know the reasons for these 'weird' dates and decide the best approach for handling them in postgres.
+  The fallback is deliberately conservative: preserve the available year while avoiding invalid calendar dates.
 */
 
 DECLARE

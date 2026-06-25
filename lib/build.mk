@@ -126,7 +126,7 @@ tax_data_files := $(wildcard $(data_dir)/$(mcvl_prefix)$(sample_year)$(mcvl_tax_
 sampled_tax_data_files := $(subst $(data_dir),$(sampled_files_dir),$(tax_data_files))
 sampled_tax_data_flags := $(subst .$(mcvl_ext),.loaded,$(sampled_tax_data_files))
 
-# TODO: automate import of lookup tables
+# Legacy note: automate import of lookup tables
 #lookup_tables 		:= $(wildcard $(lookup_dir)/*.csv
 #lookup_tables_flags 	:= $(subst .csv,.loaded,$(lookup_tables))
 
@@ -195,7 +195,7 @@ $(sampled_files_dir)/$(mcvl_prefix)$(sample_year)$(mcvl_enrollment)%_$(mcvl_df).
 	echo '.separator ";"\n.import $< enrollment' | sqlite3 $(db_raw)
 
 
-#TODO: Contribution to pattern rules
+# Legacy note: Contribution to pattern rules
 # pattern rule for importing contribution_1_12 data
 #$(sampled_files_dir)/$(mcvl_prefix)$(sample_year)$(mcvl_contribution)%_$(mcvl_df).loaded: $(sampled_files_dir)/$(mcvl_prefix)$(sample_year)$(mcvl_contribution)%_$(mcvl_df).$#(mcvl_ext)
 #	echo '.separator ";"\n.import $< contribution_1_12' | sqlite3 $(db_raw)
@@ -257,8 +257,8 @@ $(sampled_files_dir)/$(mcvl_prefix)$(sample_year)$(mcvl_tax_data)_$(mcvl_df).loa
 	echo '.separator ";"\n.import $< tax_data' | sqlite3 $(db_raw)
 	
 
-#TODO: IMPORT LOOKUP TABLES, but AUTOMATED by pattern rules.
-#TODO: Execute setup sqls but one by one to prevent memory issues.
+# Legacy note: IMPORT LOOKUP TABLES, but AUTOMATED by pattern rules.
+# Legacy note: Execute setup sqls but one by one to prevent memory issues.
 
 
 .PHONY:3-setup

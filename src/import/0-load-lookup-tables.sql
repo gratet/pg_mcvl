@@ -71,7 +71,8 @@ CREATE TABLE IF NOT EXISTS lookup.contribution_account_special_colective (
 );
 
 -- 12
--- TODO: Hay una categoria "0 o letra" que se deberia interpretar en el Join.
+-- Some source values encode the employer identifier type as either 0 or a letter.
+-- Downstream joins should interpret those values according to the MCVL edition being loaded.
 CREATE TABLE IF NOT EXISTS lookup.employer_id_type (
     key TEXT PRIMARY KEY,
     label TEXT

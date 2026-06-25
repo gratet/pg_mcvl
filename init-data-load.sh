@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
-bash /project/init-db.sh
+bash /project/scripts/tune-postgres-data-load.sh
 bash /project/scripts/init-db.sh

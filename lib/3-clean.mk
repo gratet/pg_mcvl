@@ -19,7 +19,7 @@ distclean:
 	echo "Done."
 
 
-#TODO: Remove logs and overviews, when ready.
+# Legacy note: Remove logs and overviews, when ready.
 .PHONY: clean
 ## Delete all files created by this Makefile.
 clean: mostlyclean
@@ -28,7 +28,7 @@ clean: mostlyclean
 	echo "Done."
 
 
-#TODO: Remove .gitignore and setting files, when ready.
+# Legacy note: Remove .gitignore and setting files, when ready.
 .PHONY: maintainer-clean
 ## Delete almost everything that can be reconstructed with this Makefile. It includes everything deleted by clean, plus more.
 maintainer-clean: clean
